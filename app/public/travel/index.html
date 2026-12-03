@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search Flights</title>
+    <link rel="stylesheet" href="/css/water.css" />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/travel/css/travel.css" />
+    <link rel="stylesheet" href="/css/navigation.css" />
+    <link rel="stylesheet" href="/css/accountOptions.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav id="site-nav"></nav>
+      <div id="account-options"></div>
+    </header>
+
+    <h1>Search Flights</h1>
+    <p>Find a flight, then add it to a new or existing trip.</p>
+
+    <form id="flight-form" novalidate>
+      <div class="trip-type">
+        <label><input type="radio" name="trip-type" value="one-way" checked /> One way</label>
+        <label><input type="radio" name="trip-type" value="round-trip" /> Round trip</label>
+      </div>
+
+      <div class="form-row">
+        <div class="field airport-field">
+          <label for="from-airport">From</label>
+          <input id="from-airport" type="text" autocomplete="off" placeholder="City, airport or code" />
+          <ul id="from-suggestions" class="suggestions" role="listbox" hidden></ul>
+        </div>
+        <div class="field airport-field">
+          <label for="to-airport">To</label>
+          <input id="to-airport" type="text" autocomplete="off" placeholder="City, country, airport or code" />
+          <ul id="to-suggestions" class="suggestions" role="listbox" hidden></ul>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="start-date">Departure date</label>
+          <input id="start-date" type="date" />
+        </div>
+        <!-- Only shown for round trips -->
+        <div class="field" id="end-date-field" hidden>
+          <label for="end-date">Return date</label>
+          <input id="end-date" type="date" />
+        </div>
+        <button type="submit">Search flights</button>
+      </div>
+    </form>
+
+    <p id="search-message" role="alert"></p>
+
+    <script src="/js/navigation.js"></script>
+    <script src="/js/accountOptions.js"></script>
+    <script src="/travel/js/travel.js"></script>
+  </body>
+</html>

@@ -298,6 +298,53 @@ app.get("/api/locations", (req, res) => {
     });
 });
 
+// API: Search airports for the Travel page autocomplete.
+// Matches the start of the code, city or country, or any part of the airport name.
+app.get("/api/airports", (req, res) => {
+  let q = req.query.q;
+
+  // q must be a plain string (?q=a&q=b would make it an array)
+  if (typeof q !== "string") {
+    return res.status(400).json({ error: "Please give a search term" });
+  }
+  q = q.trim();
+  if (q.length > 50) {
+    return res.status(400).json({ error: "Search term is too long" });
+  }
+  // Nothing typed yet, so nothing to suggest
+  if (q === "") {
+    return res.json([]);
+  }
+
+  // Escape % and _ so they are searched for literally instead of acting as wildcards
+  let term = q.replace(/[\\%_]/g, "\\$&");
+
+  console.log(`Searching airports for "${q}"`);
+  pool
+    .query(
+      `SELECT iataCode, airportName, city, region, country, latitude, longitude, timezone
+       FROM airports
+       WHERE iataCode ILIKE $1 || '%'
+          OR city ILIKE $1 || '%'
+          OR country ILIKE $1 || '%'
+          OR airportName ILIKE '%' || $1 || '%'
+       ORDER BY (iataCode ILIKE $1) DESC,
+                (iataCode ILIKE $1 || '%') DESC,
+                (city ILIKE $1 || '%') DESC,
+                city, airportName
+       LIMIT 8`,
+      [term],
+    )
+    .then((result) => {
+      console.log(`Found ${result.rows.length} airports for "${q}"`);
+      res.json(result.rows);
+    })
+    .catch((error) => {
+      console.log("The following error occured:", error);
+      res.status(500).send();
+    });
+});
+
 // API: Gets a specific trip's activities
 app.get("/api/trips/:tripId/activities", (req, res) => {
   let tripId = req.params.tripId;

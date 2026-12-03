@@ -13,7 +13,7 @@
 // Adds these urls in order.
 const NAV_LINKS = [
   { text: "Home", url: "/" },
-  { text: "Travel", url: "/travel" },
+  { text: "Travel", url: "/travel/" },
   { text: "Trips", url: "/trips/" },
 ];
 
