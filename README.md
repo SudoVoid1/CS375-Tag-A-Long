@@ -34,7 +34,7 @@ seed.sql                 Script to add some example data to the created tables
 2. Copy the example env file and put all your Postgres configurations in it:
 
    ```bash
-   cp env.example.json env.json
+   cp .env.example .env
    ```
 
 3. Run the setup script to create the database, tables and sample data:

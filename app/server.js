@@ -1,10 +1,9 @@
-require("dotenv").config();
+require("dotenv").config({ path: __dirname + "/../.env" });
 const pg = require("pg");
 const express = require("express");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-//Postgres Utilities
 const Pool = pg.Pool;
 const pool = new Pool(process.env);
 pool.connect().then(function () {
