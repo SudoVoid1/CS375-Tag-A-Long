@@ -1,0 +1,71 @@
+[hidden] {
+  display: none !important;
+}
+
+.trip-type {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+.trip-type label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 1rem;
+}
+.form-row .field {
+  flex: 1 1 14rem;
+}
+.form-row .field label {
+  display: block;
+}
+
+.airport-field {
+  position: relative;
+}
+.airport-field input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-height: 16rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border, #ccc);
+  border-radius: 6px;
+  background: var(--background-body, #fff);
+}
+.suggestions li {
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+}
+.suggestions li:hover,
+.suggestions li.active {
+  background: var(--background, #f2f2f2);
+}
+.suggestions small {
+  display: block;
+  color: var(--text-muted, #666);
+}
+.suggestions li.empty {
+  cursor: default;
+  color: var(--text-muted, #666);
+}
+.suggestions li.empty:hover {
+  background: none;
+}
