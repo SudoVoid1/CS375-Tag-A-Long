@@ -5,9 +5,9 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 //Postgres Utilities
-const env = require("../env.json");
+//const env = require("../env.json");
 const Pool = pg.Pool;
-const pool = new Pool(env);
+const pool = new Pool(process.env);
 pool.connect().then(function () {
   console.log(`Connected to database ${env.database}`);
 });
