@@ -1,3 +1,5 @@
+DROP TABLE IF EXISTS airports CASCADE;
+DROP TABLE IF EXISTS sessions CASCADE;
 DROP TABLE IF EXISTS tripNotes CASCADE;
 DROP TABLE IF EXISTS activities CASCADE;
 DROP TABLE IF EXISTS tripMembers CASCADE;
@@ -11,7 +13,13 @@ CREATE TABLE users (
     passwordHash TEXT NOT NULL,
     createdOn TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-
+-- One row per logged-in browser. The token is the random value stored in the
+-- "token" cookie; looking it up tells the server which user is making a request.
+CREATE TABLE sessions (
+    token TEXT PRIMARY KEY,
+    userId BIGINT NOT NULL REFERENCES users(userId) ON DELETE CASCADE,
+    createdAt TIMESTAMPTZ NOT NULL DEFAULT now()
+);
 CREATE TABLE locations (
     locationId BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     locationName VARCHAR(255) NOT NULL,
@@ -76,4 +84,23 @@ CREATE TABLE tripNotes (
     noteText TEXT NOT NULL,
     createdAt TIMESTAMPTZ NOT NULL DEFAULT now(),
     FOREIGN KEY (tripId, userId) REFERENCES tripMembers(tripId, userId) ON DELETE CASCADE
+);
+
+-- Larger airports people can pick from on the Travel page.
+-- iataCode is the 3 letter code the flight API uses (PHL, JFK, ...).
+CREATE TABLE airports (
+    iataCode CHAR(3) PRIMARY KEY,
+    airportName VARCHAR(255) NOT NULL,
+    city VARCHAR(100) NOT NULL,
+    region VARCHAR(100),
+    country VARCHAR(100) NOT NULL,
+    latitude NUMERIC(9, 6) NOT NULL,
+    longitude NUMERIC(9, 6) NOT NULL,
+    timezone VARCHAR(50) NOT NULL,
+    CONSTRAINT validAirportLatitude CHECK (
+        latitude BETWEEN -90 AND 90
+    ),
+    CONSTRAINT validAirportLongitude CHECK (
+        longitude BETWEEN -180 AND 180
+    )
 );

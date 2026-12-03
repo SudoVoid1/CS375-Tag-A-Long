@@ -1,0 +1,3969 @@
+{
+  "pagination": {
+    "limit": 100,
+    "offset": 0,
+    "count": 100,
+    "total": 210
+  },
+  "data": [
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d1",
+        "scheduledTime": "2026-12-20 17:49:00"
+      },
+      "arrival": {
+        "iataCode": "SEA",
+        "icaoCode": "KSEA",
+        "terminal": "",
+        "gate": "",
+        "scheduledTime": "2026-12-20 20:59:00"
+      },
+      "aircraft": {
+        "modelCode": "B739",
+        "modelText": "Boeing 737-990(ER)"
+      },
+      "airline": {
+        "name": "Cathay Pacific",
+        "iataCode": "CX",
+        "icaoCode": "CPA"
+      },
+      "flight": {
+        "number": "7843",
+        "iataNumber": "CX7843",
+        "icaoNumber": "CPA7843"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Alaska Airlines",
+          "iataCode": "AS",
+          "icaoCode": "ASA"
+        },
+        "flight": {
+          "number": "443",
+          "iataNumber": "AS443",
+          "icaoNumber": "ASA443"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d1",
+        "scheduledTime": "2026-12-20 17:49:00"
+      },
+      "arrival": {
+        "iataCode": "SEA",
+        "icaoCode": "KSEA",
+        "terminal": "",
+        "gate": "",
+        "scheduledTime": "2026-12-20 20:59:00"
+      },
+      "aircraft": {
+        "modelCode": "B739",
+        "modelText": "Boeing 737-990(ER)"
+      },
+      "airline": {
+        "name": "Starlux Airlines",
+        "iataCode": "JX",
+        "icaoCode": "SJX"
+      },
+      "flight": {
+        "number": "7081",
+        "iataNumber": "JX7081",
+        "icaoNumber": "SJX7081"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Alaska Airlines",
+          "iataCode": "AS",
+          "icaoCode": "ASA"
+        },
+        "flight": {
+          "number": "443",
+          "iataNumber": "AS443",
+          "icaoNumber": "ASA443"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d1",
+        "scheduledTime": "2026-12-20 17:49:00"
+      },
+      "arrival": {
+        "iataCode": "SEA",
+        "icaoCode": "KSEA",
+        "terminal": "",
+        "gate": "",
+        "scheduledTime": "2026-12-20 20:59:00"
+      },
+      "aircraft": {
+        "modelCode": "B739",
+        "modelText": "Boeing 737-990(ER)"
+      },
+      "airline": {
+        "name": "Qatar Airways",
+        "iataCode": "QR",
+        "icaoCode": "QTR"
+      },
+      "flight": {
+        "number": "2178",
+        "iataNumber": "QR2178",
+        "icaoNumber": "QTR2178"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Alaska Airlines",
+          "iataCode": "AS",
+          "icaoCode": "ASA"
+        },
+        "flight": {
+          "number": "443",
+          "iataNumber": "AS443",
+          "icaoNumber": "ASA443"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d1",
+        "scheduledTime": "2026-12-20 17:49:00"
+      },
+      "arrival": {
+        "iataCode": "SEA",
+        "icaoCode": "KSEA",
+        "terminal": "",
+        "gate": "",
+        "scheduledTime": "2026-12-20 20:59:00"
+      },
+      "aircraft": {
+        "modelCode": "B739",
+        "modelText": "Boeing 737-990(ER)"
+      },
+      "airline": {
+        "name": "Alaska Airlines",
+        "iataCode": "AS",
+        "icaoCode": "ASA"
+      },
+      "flight": {
+        "number": "443",
+        "iataNumber": "AS443",
+        "icaoNumber": "ASA443"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "19",
+        "scheduledTime": "2026-12-20 19:40:00"
+      },
+      "arrival": {
+        "iataCode": "BCN",
+        "icaoCode": "LEBL",
+        "terminal": "1",
+        "gate": "",
+        "scheduledTime": "2026-12-20 09:10:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "Finnair",
+        "iataCode": "AY",
+        "icaoCode": "FIN"
+      },
+      "flight": {
+        "number": "3814",
+        "iataNumber": "AY3814",
+        "icaoNumber": "FIN3814"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "742",
+          "iataNumber": "AA742",
+          "icaoNumber": "AAL742"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "19",
+        "scheduledTime": "2026-12-20 19:40:00"
+      },
+      "arrival": {
+        "iataCode": "BCN",
+        "icaoCode": "LEBL",
+        "terminal": "1",
+        "gate": "",
+        "scheduledTime": "2026-12-20 09:10:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "British Airways",
+        "iataCode": "BA",
+        "icaoCode": "BAW"
+      },
+      "flight": {
+        "number": "1607",
+        "iataNumber": "BA1607",
+        "icaoNumber": "BAW1607"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "742",
+          "iataNumber": "AA742",
+          "icaoNumber": "AAL742"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "19",
+        "scheduledTime": "2026-12-20 19:40:00"
+      },
+      "arrival": {
+        "iataCode": "BCN",
+        "icaoCode": "LEBL",
+        "terminal": "1",
+        "gate": "",
+        "scheduledTime": "2026-12-20 09:10:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "IBERIA",
+        "iataCode": "IB",
+        "icaoCode": "IBE"
+      },
+      "flight": {
+        "number": "4934",
+        "iataNumber": "IB4934",
+        "icaoNumber": "IBE4934"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "742",
+          "iataNumber": "AA742",
+          "icaoNumber": "AAL742"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "19",
+        "scheduledTime": "2026-12-20 19:40:00"
+      },
+      "arrival": {
+        "iataCode": "BCN",
+        "icaoCode": "LEBL",
+        "terminal": "1",
+        "gate": "",
+        "scheduledTime": "2026-12-20 09:10:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "742",
+        "iataNumber": "AA742",
+        "icaoNumber": "AAL742"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "23",
+        "scheduledTime": "2026-12-20 19:40:00"
+      },
+      "arrival": {
+        "iataCode": "LHR",
+        "icaoCode": "EGLL",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:50:00"
+      },
+      "aircraft": {
+        "modelCode": "B789",
+        "modelText": "Boeing 787-9 Dreamliner"
+      },
+      "airline": {
+        "name": "Finnair",
+        "iataCode": "AY",
+        "icaoCode": "FIN"
+      },
+      "flight": {
+        "number": "3804",
+        "iataNumber": "AY3804",
+        "icaoNumber": "FIN3804"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "728",
+          "iataNumber": "AA728",
+          "icaoNumber": "AAL728"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "23",
+        "scheduledTime": "2026-12-20 19:40:00"
+      },
+      "arrival": {
+        "iataCode": "LHR",
+        "icaoCode": "EGLL",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:50:00"
+      },
+      "aircraft": {
+        "modelCode": "B789",
+        "modelText": "Boeing 787-9 Dreamliner"
+      },
+      "airline": {
+        "name": "British Airways",
+        "iataCode": "BA",
+        "icaoCode": "BAW"
+      },
+      "flight": {
+        "number": "1587",
+        "iataNumber": "BA1587",
+        "icaoNumber": "BAW1587"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "728",
+          "iataNumber": "AA728",
+          "icaoNumber": "AAL728"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "23",
+        "scheduledTime": "2026-12-20 19:40:00"
+      },
+      "arrival": {
+        "iataCode": "LHR",
+        "icaoCode": "EGLL",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:50:00"
+      },
+      "aircraft": {
+        "modelCode": "B789",
+        "modelText": "Boeing 787-9 Dreamliner"
+      },
+      "airline": {
+        "name": "IBERIA",
+        "iataCode": "IB",
+        "icaoCode": "IBE"
+      },
+      "flight": {
+        "number": "4664",
+        "iataNumber": "IB4664",
+        "icaoNumber": "IBE4664"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "728",
+          "iataNumber": "AA728",
+          "icaoNumber": "AAL728"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "23",
+        "scheduledTime": "2026-12-20 19:40:00"
+      },
+      "arrival": {
+        "iataCode": "LHR",
+        "icaoCode": "EGLL",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:50:00"
+      },
+      "aircraft": {
+        "modelCode": "B789",
+        "modelText": "Boeing 787-9 Dreamliner"
+      },
+      "airline": {
+        "name": "Malaysia Airlines",
+        "iataCode": "MH",
+        "icaoCode": "MAS"
+      },
+      "flight": {
+        "number": "9529",
+        "iataNumber": "MH9529",
+        "icaoNumber": "MAS9529"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "728",
+          "iataNumber": "AA728",
+          "icaoNumber": "AAL728"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "23",
+        "scheduledTime": "2026-12-20 19:40:00"
+      },
+      "arrival": {
+        "iataCode": "LHR",
+        "icaoCode": "EGLL",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:50:00"
+      },
+      "aircraft": {
+        "modelCode": "B789",
+        "modelText": "Boeing 787-9 Dreamliner"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "728",
+        "iataNumber": "AA728",
+        "icaoNumber": "AAL728"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 19:45:00"
+      },
+      "arrival": {
+        "iataCode": "MAD",
+        "icaoCode": "LEMD",
+        "terminal": "4",
+        "gate": "",
+        "scheduledTime": "2026-12-20 08:55:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "Finnair",
+        "iataCode": "AY",
+        "icaoCode": "FIN"
+      },
+      "flight": {
+        "number": "3812",
+        "iataNumber": "AY3812",
+        "icaoNumber": "FIN3812"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "740",
+          "iataNumber": "AA740",
+          "icaoNumber": "AAL740"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 19:45:00"
+      },
+      "arrival": {
+        "iataCode": "MAD",
+        "icaoCode": "LEMD",
+        "terminal": "4",
+        "gate": "",
+        "scheduledTime": "2026-12-20 08:55:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "British Airways",
+        "iataCode": "BA",
+        "icaoCode": "BAW"
+      },
+      "flight": {
+        "number": "1605",
+        "iataNumber": "BA1605",
+        "icaoNumber": "BAW1605"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "740",
+          "iataNumber": "AA740",
+          "icaoNumber": "AAL740"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 19:45:00"
+      },
+      "arrival": {
+        "iataCode": "MAD",
+        "icaoCode": "LEMD",
+        "terminal": "4",
+        "gate": "",
+        "scheduledTime": "2026-12-20 08:55:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "IBERIA",
+        "iataCode": "IB",
+        "icaoCode": "IBE"
+      },
+      "flight": {
+        "number": "4674",
+        "iataNumber": "IB4674",
+        "icaoNumber": "IBE4674"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "740",
+          "iataNumber": "AA740",
+          "icaoNumber": "AAL740"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 19:45:00"
+      },
+      "arrival": {
+        "iataCode": "MAD",
+        "icaoCode": "LEMD",
+        "terminal": "4",
+        "gate": "",
+        "scheduledTime": "2026-12-20 08:55:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "740",
+        "iataNumber": "AA740",
+        "icaoNumber": "AAL740"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "f",
+        "gate": "",
+        "scheduledTime": "2026-12-20 21:56:00"
+      },
+      "arrival": {
+        "iataCode": "YYZ",
+        "icaoCode": "CYYZ",
+        "terminal": "3",
+        "gate": "b10b",
+        "scheduledTime": "2026-12-20 23:47:00"
+      },
+      "aircraft": {
+        "modelCode": "E145",
+        "modelText": "Embraer ERJ-145LR"
+      },
+      "airline": {
+        "name": "Porter Airlines Inc.",
+        "iataCode": "PD",
+        "icaoCode": "POE"
+      },
+      "flight": {
+        "number": "6048",
+        "iataNumber": "PD6048",
+        "icaoNumber": "POE6048"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "5919",
+          "iataNumber": "AA5919",
+          "icaoNumber": "AAL5919"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "f",
+        "gate": "",
+        "scheduledTime": "2026-12-20 21:56:00"
+      },
+      "arrival": {
+        "iataCode": "YYZ",
+        "icaoCode": "CYYZ",
+        "terminal": "3",
+        "gate": "b10b",
+        "scheduledTime": "2026-12-20 23:47:00"
+      },
+      "aircraft": {
+        "modelCode": "E145",
+        "modelText": "Embraer ERJ-145LR"
+      },
+      "airline": {
+        "name": "Qatar Airways",
+        "iataCode": "QR",
+        "icaoCode": "QTR"
+      },
+      "flight": {
+        "number": "9395",
+        "iataNumber": "QR9395",
+        "icaoNumber": "QTR9395"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "5919",
+          "iataNumber": "AA5919",
+          "icaoNumber": "AAL5919"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "f",
+        "gate": "",
+        "scheduledTime": "2026-12-20 21:56:00"
+      },
+      "arrival": {
+        "iataCode": "YYZ",
+        "icaoCode": "CYYZ",
+        "terminal": "3",
+        "gate": "b10b",
+        "scheduledTime": "2026-12-20 23:47:00"
+      },
+      "aircraft": {
+        "modelCode": "E145",
+        "modelText": "Embraer ERJ-145LR"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "5919",
+        "iataNumber": "AA5919",
+        "icaoNumber": "AAL5919"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 21:20:00"
+      },
+      "arrival": {
+        "iataCode": "AMS",
+        "icaoCode": "EHAM",
+        "terminal": "",
+        "gate": "",
+        "scheduledTime": "2026-12-20 10:40:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "Finnair",
+        "iataCode": "AY",
+        "icaoCode": "FIN"
+      },
+      "flight": {
+        "number": "3793",
+        "iataNumber": "AY3793",
+        "icaoNumber": "FIN3793"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "204",
+          "iataNumber": "AA204",
+          "icaoNumber": "AAL204"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 21:20:00"
+      },
+      "arrival": {
+        "iataCode": "AMS",
+        "icaoCode": "EHAM",
+        "terminal": "",
+        "gate": "",
+        "scheduledTime": "2026-12-20 10:40:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "British Airways",
+        "iataCode": "BA",
+        "icaoCode": "BAW"
+      },
+      "flight": {
+        "number": "1625",
+        "iataNumber": "BA1625",
+        "icaoNumber": "BAW1625"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "204",
+          "iataNumber": "AA204",
+          "icaoNumber": "AAL204"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 21:20:00"
+      },
+      "arrival": {
+        "iataCode": "AMS",
+        "icaoCode": "EHAM",
+        "terminal": "",
+        "gate": "",
+        "scheduledTime": "2026-12-20 10:40:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "IBERIA",
+        "iataCode": "IB",
+        "icaoCode": "IBE"
+      },
+      "flight": {
+        "number": "4621",
+        "iataNumber": "IB4621",
+        "icaoNumber": "IBE4621"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "204",
+          "iataNumber": "AA204",
+          "icaoNumber": "AAL204"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 21:20:00"
+      },
+      "arrival": {
+        "iataCode": "AMS",
+        "icaoCode": "EHAM",
+        "terminal": "",
+        "gate": "",
+        "scheduledTime": "2026-12-20 10:40:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "204",
+        "iataNumber": "AA204",
+        "icaoNumber": "AAL204"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "b",
+        "gate": "",
+        "scheduledTime": "2026-12-20 21:50:00"
+      },
+      "arrival": {
+        "iataCode": "BOS",
+        "icaoCode": "KBOS",
+        "terminal": "b",
+        "gate": "b21",
+        "scheduledTime": "2026-12-20 23:13:00"
+      },
+      "aircraft": {
+        "modelCode": "A319",
+        "modelText": "Airbus A319-112"
+      },
+      "airline": {
+        "name": "British Airways",
+        "iataCode": "BA",
+        "icaoCode": "BAW"
+      },
+      "flight": {
+        "number": "1800",
+        "iataNumber": "BA1800",
+        "icaoNumber": "BAW1800"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "1874",
+          "iataNumber": "AA1874",
+          "icaoNumber": "AAL1874"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "b",
+        "gate": "",
+        "scheduledTime": "2026-12-20 21:50:00"
+      },
+      "arrival": {
+        "iataCode": "BOS",
+        "icaoCode": "KBOS",
+        "terminal": "b",
+        "gate": "b21",
+        "scheduledTime": "2026-12-20 23:13:00"
+      },
+      "aircraft": {
+        "modelCode": "A319",
+        "modelText": "Airbus A319-112"
+      },
+      "airline": {
+        "name": "Jet Linx Aviation",
+        "iataCode": "JL",
+        "icaoCode": "JTL"
+      },
+      "flight": {
+        "number": "7613",
+        "iataNumber": "JL7613",
+        "icaoNumber": "JTL7613"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "1874",
+          "iataNumber": "AA1874",
+          "icaoNumber": "AAL1874"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "b",
+        "gate": "",
+        "scheduledTime": "2026-12-20 21:50:00"
+      },
+      "arrival": {
+        "iataCode": "BOS",
+        "icaoCode": "KBOS",
+        "terminal": "b",
+        "gate": "b21",
+        "scheduledTime": "2026-12-20 23:13:00"
+      },
+      "aircraft": {
+        "modelCode": "A319",
+        "modelText": "Airbus A319-112"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "1874",
+        "iataNumber": "AA1874",
+        "icaoNumber": "AAL1874"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "f",
+        "gate": "",
+        "scheduledTime": "2026-12-20 21:25:00"
+      },
+      "arrival": {
+        "iataCode": "ART",
+        "icaoCode": "KART",
+        "terminal": "",
+        "gate": "1",
+        "scheduledTime": "2026-12-20 22:55:00"
+      },
+      "aircraft": {
+        "modelCode": "E145",
+        "modelText": "Embraer ERJ-145LR"
+      },
+      "airline": {
+        "name": "Alphasky",
+        "iataCode": "AS",
+        "icaoCode": "JAG"
+      },
+      "flight": {
+        "number": "6241",
+        "iataNumber": "AS6241",
+        "icaoNumber": "JAG6241"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "6020",
+          "iataNumber": "AA6020",
+          "icaoNumber": "AAL6020"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "f",
+        "gate": "",
+        "scheduledTime": "2026-12-20 21:25:00"
+      },
+      "arrival": {
+        "iataCode": "ART",
+        "icaoCode": "KART",
+        "terminal": "",
+        "gate": "1",
+        "scheduledTime": "2026-12-20 22:55:00"
+      },
+      "aircraft": {
+        "modelCode": "E145",
+        "modelText": "Embraer ERJ-145LR"
+      },
+      "airline": {
+        "name": "Qatar Airways",
+        "iataCode": "QR",
+        "icaoCode": "QTR"
+      },
+      "flight": {
+        "number": "9500",
+        "iataNumber": "QR9500",
+        "icaoNumber": "QTR9500"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "6020",
+          "iataNumber": "AA6020",
+          "icaoNumber": "AAL6020"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "f",
+        "gate": "",
+        "scheduledTime": "2026-12-20 21:25:00"
+      },
+      "arrival": {
+        "iataCode": "ART",
+        "icaoCode": "KART",
+        "terminal": "",
+        "gate": "1",
+        "scheduledTime": "2026-12-20 22:55:00"
+      },
+      "aircraft": {
+        "modelCode": "E145",
+        "modelText": "Embraer ERJ-145LR"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "6020",
+        "iataNumber": "AA6020",
+        "icaoNumber": "AAL6020"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "",
+        "scheduledTime": "2026-12-20 05:20:00"
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:23:00"
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "Aeromexico",
+        "iataCode": "AM",
+        "icaoCode": "AMX"
+      },
+      "flight": {
+        "number": "4108",
+        "iataNumber": "AM4108",
+        "icaoNumber": "AMX4108"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "1269",
+          "iataNumber": "DL1269",
+          "icaoNumber": "DAL1269"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "",
+        "scheduledTime": "2026-12-20 05:20:00"
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:23:00"
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "Korean Air",
+        "iataCode": "KE",
+        "icaoCode": "KAL"
+      },
+      "flight": {
+        "number": "7519",
+        "iataNumber": "KE7519",
+        "icaoNumber": "KAL7519"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "1269",
+          "iataNumber": "DL1269",
+          "icaoNumber": "DAL1269"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "",
+        "scheduledTime": "2026-12-20 05:20:00"
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:23:00"
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "WestJet",
+        "iataCode": "WS",
+        "icaoCode": "WJA"
+      },
+      "flight": {
+        "number": "7028",
+        "iataNumber": "WS7028",
+        "icaoNumber": "WJA7028"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "1269",
+          "iataNumber": "DL1269",
+          "icaoNumber": "DAL1269"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "",
+        "scheduledTime": "2026-12-20 05:20:00"
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:23:00"
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "Delta Air Lines",
+        "iataCode": "DL",
+        "icaoCode": "DAL"
+      },
+      "flight": {
+        "number": "1269",
+        "iataNumber": "DL1269",
+        "icaoNumber": "DAL1269"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d12",
+        "scheduledTime": "2026-12-20 06:10:00"
+      },
+      "arrival": {
+        "iataCode": "DTW",
+        "icaoCode": "KDTW",
+        "terminal": "m",
+        "gate": "a53",
+        "scheduledTime": "2026-12-20 07:55:00"
+      },
+      "aircraft": {
+        "modelCode": "B712",
+        "modelText": "Boeing 717-2BD"
+      },
+      "airline": {
+        "name": "Aeromexico",
+        "iataCode": "AM",
+        "icaoCode": "AMX"
+      },
+      "flight": {
+        "number": "4151",
+        "iataNumber": "AM4151",
+        "icaoNumber": "AMX4151"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "1540",
+          "iataNumber": "DL1540",
+          "icaoNumber": "DAL1540"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d12",
+        "scheduledTime": "2026-12-20 06:10:00"
+      },
+      "arrival": {
+        "iataCode": "DTW",
+        "icaoCode": "KDTW",
+        "terminal": "m",
+        "gate": "a53",
+        "scheduledTime": "2026-12-20 07:55:00"
+      },
+      "aircraft": {
+        "modelCode": "B712",
+        "modelText": "Boeing 717-2BD"
+      },
+      "airline": {
+        "name": "Korean Air",
+        "iataCode": "KE",
+        "icaoCode": "KAL"
+      },
+      "flight": {
+        "number": "3238",
+        "iataNumber": "KE3238",
+        "icaoNumber": "KAL3238"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "1540",
+          "iataNumber": "DL1540",
+          "icaoNumber": "DAL1540"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d12",
+        "scheduledTime": "2026-12-20 06:10:00"
+      },
+      "arrival": {
+        "iataCode": "DTW",
+        "icaoCode": "KDTW",
+        "terminal": "m",
+        "gate": "a53",
+        "scheduledTime": "2026-12-20 07:55:00"
+      },
+      "aircraft": {
+        "modelCode": "B712",
+        "modelText": "Boeing 717-2BD"
+      },
+      "airline": {
+        "name": "WestJet",
+        "iataCode": "WS",
+        "icaoCode": "WJA"
+      },
+      "flight": {
+        "number": "8577",
+        "iataNumber": "WS8577",
+        "icaoNumber": "WJA8577"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "1540",
+          "iataNumber": "DL1540",
+          "icaoNumber": "DAL1540"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d12",
+        "scheduledTime": "2026-12-20 06:10:00"
+      },
+      "arrival": {
+        "iataCode": "DTW",
+        "icaoCode": "KDTW",
+        "terminal": "m",
+        "gate": "a53",
+        "scheduledTime": "2026-12-20 07:55:00"
+      },
+      "aircraft": {
+        "modelCode": "B712",
+        "modelText": "Boeing 717-2BD"
+      },
+      "airline": {
+        "name": "Delta Air Lines",
+        "iataCode": "DL",
+        "icaoCode": "DAL"
+      },
+      "flight": {
+        "number": "1540",
+        "iataNumber": "DL1540",
+        "icaoNumber": "DAL1540"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d10",
+        "scheduledTime": "2026-12-20 06:00:00"
+      },
+      "arrival": {
+        "iataCode": "BOS",
+        "icaoCode": "KBOS",
+        "terminal": "a",
+        "gate": "a8",
+        "scheduledTime": "2026-12-20 07:26:00"
+      },
+      "aircraft": {
+        "modelCode": "E75S",
+        "modelText": "Embraer E175LR"
+      },
+      "airline": {
+        "name": "Korean Air",
+        "iataCode": "KE",
+        "icaoCode": "KAL"
+      },
+      "flight": {
+        "number": "3318",
+        "iataNumber": "KE3318",
+        "icaoNumber": "KAL3318"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "5740",
+          "iataNumber": "DL5740",
+          "icaoNumber": "DAL5740"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d10",
+        "scheduledTime": "2026-12-20 06:00:00"
+      },
+      "arrival": {
+        "iataCode": "BOS",
+        "icaoCode": "KBOS",
+        "terminal": "a",
+        "gate": "a8",
+        "scheduledTime": "2026-12-20 07:26:00"
+      },
+      "aircraft": {
+        "modelCode": "E75S",
+        "modelText": "Embraer E175LR"
+      },
+      "airline": {
+        "name": "LATAM Airlines Chile",
+        "iataCode": "LA",
+        "icaoCode": "LAN"
+      },
+      "flight": {
+        "number": "6563",
+        "iataNumber": "LA6563",
+        "icaoNumber": "LAN6563"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "5740",
+          "iataNumber": "DL5740",
+          "icaoNumber": "DAL5740"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d10",
+        "scheduledTime": "2026-12-20 06:00:00"
+      },
+      "arrival": {
+        "iataCode": "BOS",
+        "icaoCode": "KBOS",
+        "terminal": "a",
+        "gate": "a8",
+        "scheduledTime": "2026-12-20 07:26:00"
+      },
+      "aircraft": {
+        "modelCode": "E75S",
+        "modelText": "Embraer E175LR"
+      },
+      "airline": {
+        "name": "Delta Air Lines",
+        "iataCode": "DL",
+        "icaoCode": "DAL"
+      },
+      "flight": {
+        "number": "5740",
+        "iataNumber": "DL5740",
+        "icaoNumber": "DAL5740"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d15",
+        "scheduledTime": "2026-12-20 05:45:00"
+      },
+      "arrival": {
+        "iataCode": "MSP",
+        "icaoCode": "KMSP",
+        "terminal": "1",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:32:00"
+      },
+      "aircraft": {
+        "modelCode": "B739",
+        "modelText": "Boeing 737-932(ER)"
+      },
+      "airline": {
+        "name": "Aeromexico",
+        "iataCode": "AM",
+        "icaoCode": "AMX"
+      },
+      "flight": {
+        "number": "4136",
+        "iataNumber": "AM4136",
+        "icaoNumber": "AMX4136"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "2791",
+          "iataNumber": "DL2791",
+          "icaoNumber": "DAL2791"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d15",
+        "scheduledTime": "2026-12-20 05:45:00"
+      },
+      "arrival": {
+        "iataCode": "MSP",
+        "icaoCode": "KMSP",
+        "terminal": "1",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:32:00"
+      },
+      "aircraft": {
+        "modelCode": "B739",
+        "modelText": "Boeing 737-932(ER)"
+      },
+      "airline": {
+        "name": "Korean Air",
+        "iataCode": "KE",
+        "icaoCode": "KAL"
+      },
+      "flight": {
+        "number": "3824",
+        "iataNumber": "KE3824",
+        "icaoNumber": "KAL3824"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "2791",
+          "iataNumber": "DL2791",
+          "icaoNumber": "DAL2791"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d15",
+        "scheduledTime": "2026-12-20 05:45:00"
+      },
+      "arrival": {
+        "iataCode": "MSP",
+        "icaoCode": "KMSP",
+        "terminal": "1",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:32:00"
+      },
+      "aircraft": {
+        "modelCode": "B739",
+        "modelText": "Boeing 737-932(ER)"
+      },
+      "airline": {
+        "name": "Virgin Atlantic",
+        "iataCode": "VS",
+        "icaoCode": "VIR"
+      },
+      "flight": {
+        "number": "2497",
+        "iataNumber": "VS2497",
+        "icaoNumber": "VIR2497"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "2791",
+          "iataNumber": "DL2791",
+          "icaoNumber": "DAL2791"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d15",
+        "scheduledTime": "2026-12-20 05:45:00"
+      },
+      "arrival": {
+        "iataCode": "MSP",
+        "icaoCode": "KMSP",
+        "terminal": "1",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:32:00"
+      },
+      "aircraft": {
+        "modelCode": "B739",
+        "modelText": "Boeing 737-932(ER)"
+      },
+      "airline": {
+        "name": "WestJet",
+        "iataCode": "WS",
+        "icaoCode": "WJA"
+      },
+      "flight": {
+        "number": "8369",
+        "iataNumber": "WS8369",
+        "icaoNumber": "WJA8369"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "2791",
+          "iataNumber": "DL2791",
+          "icaoNumber": "DAL2791"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d15",
+        "scheduledTime": "2026-12-20 05:45:00"
+      },
+      "arrival": {
+        "iataCode": "MSP",
+        "icaoCode": "KMSP",
+        "terminal": "1",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:32:00"
+      },
+      "aircraft": {
+        "modelCode": "B739",
+        "modelText": "Boeing 737-932(ER)"
+      },
+      "airline": {
+        "name": "Delta Air Lines",
+        "iataCode": "DL",
+        "icaoCode": "DAL"
+      },
+      "flight": {
+        "number": "2791",
+        "iataNumber": "DL2791",
+        "icaoNumber": "DAL2791"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d16",
+        "scheduledTime": null
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "",
+        "scheduledTime": null
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "Aeromexico",
+        "iataCode": "AM",
+        "icaoCode": "AMX"
+      },
+      "flight": {
+        "number": "5087",
+        "iataNumber": "AM5087",
+        "icaoNumber": "AMX5087"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "1152",
+          "iataNumber": "DL1152",
+          "icaoNumber": "DAL1152"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d16",
+        "scheduledTime": null
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "",
+        "scheduledTime": null
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "Korean Air",
+        "iataCode": "KE",
+        "icaoCode": "KAL"
+      },
+      "flight": {
+        "number": "6998",
+        "iataNumber": "KE6998",
+        "icaoNumber": "KAL6998"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "1152",
+          "iataNumber": "DL1152",
+          "icaoNumber": "DAL1152"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d16",
+        "scheduledTime": null
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "",
+        "scheduledTime": null
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "LATAM Airlines Chile",
+        "iataCode": "LA",
+        "icaoCode": "LAN"
+      },
+      "flight": {
+        "number": "7053",
+        "iataNumber": "LA7053",
+        "icaoNumber": "LAN7053"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "1152",
+          "iataNumber": "DL1152",
+          "icaoNumber": "DAL1152"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d16",
+        "scheduledTime": null
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "",
+        "scheduledTime": null
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "Delta Air Lines",
+        "iataCode": "DL",
+        "icaoCode": "DAL"
+      },
+      "flight": {
+        "number": "1152",
+        "iataNumber": "DL1152",
+        "icaoNumber": "DAL1152"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 07:15:00"
+      },
+      "arrival": {
+        "iataCode": "CUN",
+        "icaoCode": "MMUN",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 11:19:00"
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-231"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "1752",
+        "iataNumber": "AA1752",
+        "icaoNumber": "AAL1752"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d8",
+        "scheduledTime": "2026-12-20 07:20:00"
+      },
+      "arrival": {
+        "iataCode": "SLC",
+        "icaoCode": "KSLC",
+        "terminal": "",
+        "gate": "a33",
+        "scheduledTime": "2026-12-20 10:11:00"
+      },
+      "aircraft": {
+        "modelCode": "B739",
+        "modelText": "Boeing 737-932(ER)"
+      },
+      "airline": {
+        "name": "Korean Air",
+        "iataCode": "KE",
+        "icaoCode": "KAL"
+      },
+      "flight": {
+        "number": "3055",
+        "iataNumber": "KE3055",
+        "icaoNumber": "KAL3055"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "2023",
+          "iataNumber": "DL2023",
+          "icaoNumber": "DAL2023"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d8",
+        "scheduledTime": "2026-12-20 07:20:00"
+      },
+      "arrival": {
+        "iataCode": "SLC",
+        "icaoCode": "KSLC",
+        "terminal": "",
+        "gate": "a33",
+        "scheduledTime": "2026-12-20 10:11:00"
+      },
+      "aircraft": {
+        "modelCode": "B739",
+        "modelText": "Boeing 737-932(ER)"
+      },
+      "airline": {
+        "name": "Delta Air Lines",
+        "iataCode": "DL",
+        "icaoCode": "DAL"
+      },
+      "flight": {
+        "number": "2023",
+        "iataNumber": "DL2023",
+        "icaoNumber": "DAL2023"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "16",
+        "scheduledTime": "2026-12-20 08:30:00"
+      },
+      "arrival": {
+        "iataCode": "CUN",
+        "icaoCode": "MMUN",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 12:34:00"
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-231"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "1262",
+        "iataNumber": "AA1262",
+        "icaoNumber": "AAL1262"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "b",
+        "gate": "",
+        "scheduledTime": "2026-12-20 08:40:00"
+      },
+      "arrival": {
+        "iataCode": "MCO",
+        "icaoCode": "KMCO",
+        "terminal": "b",
+        "gate": "56",
+        "scheduledTime": "2026-12-20 11:21:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "2084",
+        "iataNumber": "AA2084",
+        "icaoNumber": "AAL2084"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "f",
+        "gate": "24",
+        "scheduledTime": "2026-12-20 08:27:00"
+      },
+      "arrival": {
+        "iataCode": "YYZ",
+        "icaoCode": "CYYZ",
+        "terminal": "3",
+        "gate": "b10a",
+        "scheduledTime": "2026-12-20 10:15:00"
+      },
+      "aircraft": {
+        "modelCode": "CRJ7",
+        "modelText": "Mitsubishi CRJ-702ER"
+      },
+      "airline": {
+        "name": "Porter Airlines Inc.",
+        "iataCode": "PD",
+        "icaoCode": "POE"
+      },
+      "flight": {
+        "number": "6003",
+        "iataNumber": "PD6003",
+        "icaoNumber": "POE6003"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "5522",
+          "iataNumber": "AA5522",
+          "icaoNumber": "AAL5522"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "f",
+        "gate": "24",
+        "scheduledTime": "2026-12-20 08:27:00"
+      },
+      "arrival": {
+        "iataCode": "YYZ",
+        "icaoCode": "CYYZ",
+        "terminal": "3",
+        "gate": "b10a",
+        "scheduledTime": "2026-12-20 10:15:00"
+      },
+      "aircraft": {
+        "modelCode": "CRJ7",
+        "modelText": "Mitsubishi CRJ-702ER"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "5522",
+        "iataNumber": "AA5522",
+        "icaoNumber": "AAL5522"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "b",
+        "gate": "b15",
+        "scheduledTime": "2026-12-20 08:10:00"
+      },
+      "arrival": {
+        "iataCode": "LAX",
+        "icaoCode": "KLAX",
+        "terminal": "4",
+        "gate": "46b",
+        "scheduledTime": "2026-12-20 11:20:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX"
+      },
+      "airline": {
+        "name": "British Airways",
+        "iataCode": "BA",
+        "icaoCode": "BAW"
+      },
+      "flight": {
+        "number": "5400",
+        "iataNumber": "BA5400",
+        "icaoNumber": "BAW5400"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "824",
+          "iataNumber": "AA824",
+          "icaoNumber": "AAL824"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "b",
+        "gate": "b15",
+        "scheduledTime": "2026-12-20 08:10:00"
+      },
+      "arrival": {
+        "iataCode": "LAX",
+        "icaoCode": "KLAX",
+        "terminal": "4",
+        "gate": "46b",
+        "scheduledTime": "2026-12-20 11:20:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX"
+      },
+      "airline": {
+        "name": "Air Tahiti Nui",
+        "iataCode": "TN",
+        "icaoCode": "THT"
+      },
+      "flight": {
+        "number": "1149",
+        "iataNumber": "TN1149",
+        "icaoNumber": "THT1149"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "824",
+          "iataNumber": "AA824",
+          "icaoNumber": "AAL824"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "b",
+        "gate": "b15",
+        "scheduledTime": "2026-12-20 08:10:00"
+      },
+      "arrival": {
+        "iataCode": "LAX",
+        "icaoCode": "KLAX",
+        "terminal": "4",
+        "gate": "46b",
+        "scheduledTime": "2026-12-20 11:20:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "824",
+        "iataNumber": "AA824",
+        "icaoNumber": "AAL824"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "11",
+        "scheduledTime": "2026-12-20 09:04:00"
+      },
+      "arrival": {
+        "iataCode": "MEX",
+        "icaoCode": "MMMX",
+        "terminal": "2",
+        "gate": "",
+        "scheduledTime": "2026-12-20 13:40:00"
+      },
+      "aircraft": {
+        "modelCode": "B38M",
+        "modelText": "Boeing 737 Max 8"
+      },
+      "airline": {
+        "name": "Delta Air Lines",
+        "iataCode": "DL",
+        "icaoCode": "DAL"
+      },
+      "flight": {
+        "number": "9023",
+        "iataNumber": "DL9023",
+        "icaoNumber": "DAL9023"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Aeromexico",
+          "iataCode": "AM",
+          "icaoCode": "AMX"
+        },
+        "flight": {
+          "number": "609",
+          "iataNumber": "AM609",
+          "icaoNumber": "AMX609"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "11",
+        "scheduledTime": "2026-12-20 09:04:00"
+      },
+      "arrival": {
+        "iataCode": "MEX",
+        "icaoCode": "MMMX",
+        "terminal": "2",
+        "gate": "",
+        "scheduledTime": "2026-12-20 13:40:00"
+      },
+      "aircraft": {
+        "modelCode": "B38M",
+        "modelText": "Boeing 737 Max 8"
+      },
+      "airline": {
+        "name": "Aeromexico",
+        "iataCode": "AM",
+        "icaoCode": "AMX"
+      },
+      "flight": {
+        "number": "609",
+        "iataNumber": "AM609",
+        "icaoNumber": "AMX609"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 10:30:00"
+      },
+      "arrival": {
+        "iataCode": "LAX",
+        "icaoCode": "KLAX",
+        "terminal": "b",
+        "gate": "",
+        "scheduledTime": "2026-12-20 13:35:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX"
+      },
+      "airline": {
+        "name": "British Airways",
+        "iataCode": "BA",
+        "icaoCode": "BAW"
+      },
+      "flight": {
+        "number": "5402",
+        "iataNumber": "BA5402",
+        "icaoNumber": "BAW5402"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "2408",
+          "iataNumber": "AA2408",
+          "icaoNumber": "AAL2408"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 10:30:00"
+      },
+      "arrival": {
+        "iataCode": "LAX",
+        "icaoCode": "KLAX",
+        "terminal": "b",
+        "gate": "",
+        "scheduledTime": "2026-12-20 13:35:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX"
+      },
+      "airline": {
+        "name": "Fiji Airways",
+        "iataCode": "FJ",
+        "icaoCode": "FJI"
+      },
+      "flight": {
+        "number": "5048",
+        "iataNumber": "FJ5048",
+        "icaoNumber": "FJI5048"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "2408",
+          "iataNumber": "AA2408",
+          "icaoNumber": "AAL2408"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 10:30:00"
+      },
+      "arrival": {
+        "iataCode": "LAX",
+        "icaoCode": "KLAX",
+        "terminal": "b",
+        "gate": "",
+        "scheduledTime": "2026-12-20 13:35:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX"
+      },
+      "airline": {
+        "name": "Air Tahiti Nui",
+        "iataCode": "TN",
+        "icaoCode": "THT"
+      },
+      "flight": {
+        "number": "1155",
+        "iataNumber": "TN1155",
+        "icaoNumber": "THT1155"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "2408",
+          "iataNumber": "AA2408",
+          "icaoNumber": "AAL2408"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 10:30:00"
+      },
+      "arrival": {
+        "iataCode": "LAX",
+        "icaoCode": "KLAX",
+        "terminal": "b",
+        "gate": "",
+        "scheduledTime": "2026-12-20 13:35:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "2408",
+        "iataNumber": "AA2408",
+        "icaoNumber": "AAL2408"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d16",
+        "scheduledTime": "2026-12-20 12:00:00"
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "c4",
+        "scheduledTime": "2026-12-20 14:12:00"
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "Air France",
+        "iataCode": "AF",
+        "icaoCode": "AFR"
+      },
+      "flight": {
+        "number": "2971",
+        "iataNumber": "AF2971",
+        "icaoNumber": "AFR2971"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "2270",
+          "iataNumber": "DL2270",
+          "icaoNumber": "DAL2270"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d16",
+        "scheduledTime": "2026-12-20 12:00:00"
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "c4",
+        "scheduledTime": "2026-12-20 14:12:00"
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "Aeromexico",
+        "iataCode": "AM",
+        "icaoCode": "AMX"
+      },
+      "flight": {
+        "number": "4258",
+        "iataNumber": "AM4258",
+        "icaoNumber": "AMX4258"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "2270",
+          "iataNumber": "DL2270",
+          "icaoNumber": "DAL2270"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d16",
+        "scheduledTime": "2026-12-20 12:00:00"
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "c4",
+        "scheduledTime": "2026-12-20 14:12:00"
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "KLM",
+        "iataCode": "KL",
+        "icaoCode": "KLM"
+      },
+      "flight": {
+        "number": "5206",
+        "iataNumber": "KL5206",
+        "icaoNumber": "KLM5206"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "2270",
+          "iataNumber": "DL2270",
+          "icaoNumber": "DAL2270"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d16",
+        "scheduledTime": "2026-12-20 12:00:00"
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "c4",
+        "scheduledTime": "2026-12-20 14:12:00"
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "LATAM Airlines Chile",
+        "iataCode": "LA",
+        "icaoCode": "LAN"
+      },
+      "flight": {
+        "number": "6286",
+        "iataNumber": "LA6286",
+        "icaoNumber": "LAN6286"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "2270",
+          "iataNumber": "DL2270",
+          "icaoNumber": "DAL2270"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d16",
+        "scheduledTime": "2026-12-20 12:00:00"
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "c4",
+        "scheduledTime": "2026-12-20 14:12:00"
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "Virgin Atlantic",
+        "iataCode": "VS",
+        "icaoCode": "VIR"
+      },
+      "flight": {
+        "number": "2666",
+        "iataNumber": "VS2666",
+        "icaoNumber": "VIR2666"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "2270",
+          "iataNumber": "DL2270",
+          "icaoNumber": "DAL2270"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d16",
+        "scheduledTime": "2026-12-20 12:00:00"
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "c4",
+        "scheduledTime": "2026-12-20 14:12:00"
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "WestJet",
+        "iataCode": "WS",
+        "icaoCode": "WJA"
+      },
+      "flight": {
+        "number": "5431",
+        "iataNumber": "WS5431",
+        "icaoNumber": "WJA5431"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Delta Air Lines",
+          "iataCode": "DL",
+          "icaoCode": "DAL"
+        },
+        "flight": {
+          "number": "2270",
+          "iataNumber": "DL2270",
+          "icaoNumber": "DAL2270"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "d",
+        "gate": "d16",
+        "scheduledTime": "2026-12-20 12:00:00"
+      },
+      "arrival": {
+        "iataCode": "ATL",
+        "icaoCode": "KATL",
+        "terminal": "s",
+        "gate": "c4",
+        "scheduledTime": "2026-12-20 14:12:00"
+      },
+      "aircraft": {
+        "modelCode": "A321",
+        "modelText": "Airbus A321-211"
+      },
+      "airline": {
+        "name": "Delta Air Lines",
+        "iataCode": "DL",
+        "icaoCode": "DAL"
+      },
+      "flight": {
+        "number": "2270",
+        "iataNumber": "DL2270",
+        "icaoNumber": "DAL2270"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "f",
+        "gate": "",
+        "scheduledTime": "2026-12-20 15:53:00"
+      },
+      "arrival": {
+        "iataCode": "ART",
+        "icaoCode": "KART",
+        "terminal": "",
+        "gate": "1",
+        "scheduledTime": "2026-12-20 17:21:00"
+      },
+      "aircraft": {
+        "modelCode": "E145",
+        "modelText": "Embraer ERJ-145LR"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "5974",
+        "iataNumber": "AA5974",
+        "icaoNumber": "AAL5974"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "11",
+        "scheduledTime": "2026-12-20 17:40:00"
+      },
+      "arrival": {
+        "iataCode": "DUB",
+        "icaoCode": "EIDW",
+        "terminal": "2",
+        "gate": "",
+        "scheduledTime": "2026-12-20 05:15:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX(LR)"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "7992",
+        "iataNumber": "AA7992",
+        "icaoNumber": "AAL7992"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Aer Lingus",
+          "iataCode": "EI",
+          "icaoCode": "EIN"
+        },
+        "flight": {
+          "number": "114",
+          "iataNumber": "EI114",
+          "icaoNumber": "EIN114"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "11",
+        "scheduledTime": "2026-12-20 17:40:00"
+      },
+      "arrival": {
+        "iataCode": "DUB",
+        "icaoCode": "EIDW",
+        "terminal": "2",
+        "gate": "",
+        "scheduledTime": "2026-12-20 05:15:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX(LR)"
+      },
+      "airline": {
+        "name": "British Airways",
+        "iataCode": "BA",
+        "icaoCode": "BAW"
+      },
+      "flight": {
+        "number": "6150",
+        "iataNumber": "BA6150",
+        "icaoNumber": "BAW6150"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Aer Lingus",
+          "iataCode": "EI",
+          "icaoCode": "EIN"
+        },
+        "flight": {
+          "number": "114",
+          "iataNumber": "EI114",
+          "icaoNumber": "EIN114"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "11",
+        "scheduledTime": "2026-12-20 17:40:00"
+      },
+      "arrival": {
+        "iataCode": "DUB",
+        "icaoCode": "EIDW",
+        "terminal": "2",
+        "gate": "",
+        "scheduledTime": "2026-12-20 05:15:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX(LR)"
+      },
+      "airline": {
+        "name": "IBERIA",
+        "iataCode": "IB",
+        "icaoCode": "IBE"
+      },
+      "flight": {
+        "number": "6042",
+        "iataNumber": "IB6042",
+        "icaoNumber": "IBE6042"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Aer Lingus",
+          "iataCode": "EI",
+          "icaoCode": "EIN"
+        },
+        "flight": {
+          "number": "114",
+          "iataNumber": "EI114",
+          "icaoNumber": "EIN114"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "11",
+        "scheduledTime": "2026-12-20 17:40:00"
+      },
+      "arrival": {
+        "iataCode": "DUB",
+        "icaoCode": "EIDW",
+        "terminal": "2",
+        "gate": "",
+        "scheduledTime": "2026-12-20 05:15:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX(LR)"
+      },
+      "airline": {
+        "name": "Qatar Airways",
+        "iataCode": "QR",
+        "icaoCode": "QTR"
+      },
+      "flight": {
+        "number": "8280",
+        "iataNumber": "QR8280",
+        "icaoNumber": "QTR8280"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Aer Lingus",
+          "iataCode": "EI",
+          "icaoCode": "EIN"
+        },
+        "flight": {
+          "number": "114",
+          "iataNumber": "EI114",
+          "icaoNumber": "EIN114"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "11",
+        "scheduledTime": "2026-12-20 17:40:00"
+      },
+      "arrival": {
+        "iataCode": "DUB",
+        "icaoCode": "EIDW",
+        "terminal": "2",
+        "gate": "",
+        "scheduledTime": "2026-12-20 05:15:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX(LR)"
+      },
+      "airline": {
+        "name": "Aer Lingus",
+        "iataCode": "EI",
+        "icaoCode": "EIN"
+      },
+      "flight": {
+        "number": "114",
+        "iataNumber": "EI114",
+        "icaoNumber": "EIN114"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "16",
+        "scheduledTime": "2026-12-20 18:35:00"
+      },
+      "arrival": {
+        "iataCode": "LHR",
+        "icaoCode": "EGLL",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 06:35:00"
+      },
+      "aircraft": {
+        "modelCode": "A35K",
+        "modelText": "Airbus A350-1041"
+      },
+      "airline": {
+        "name": "Finnair",
+        "iataCode": "AY",
+        "icaoCode": "FIN"
+      },
+      "flight": {
+        "number": "5466",
+        "iataNumber": "AY5466",
+        "icaoNumber": "FIN5466"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "British Airways",
+          "iataCode": "BA",
+          "icaoCode": "BAW"
+        },
+        "flight": {
+          "number": "66",
+          "iataNumber": "BA66",
+          "icaoNumber": "BAW66"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "16",
+        "scheduledTime": "2026-12-20 18:35:00"
+      },
+      "arrival": {
+        "iataCode": "LHR",
+        "icaoCode": "EGLL",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 06:35:00"
+      },
+      "aircraft": {
+        "modelCode": "A35K",
+        "modelText": "Airbus A350-1041"
+      },
+      "airline": {
+        "name": "Aer Lingus",
+        "iataCode": "EI",
+        "icaoCode": "EIN"
+      },
+      "flight": {
+        "number": "8766",
+        "iataNumber": "EI8766",
+        "icaoNumber": "EIN8766"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "British Airways",
+          "iataCode": "BA",
+          "icaoCode": "BAW"
+        },
+        "flight": {
+          "number": "66",
+          "iataNumber": "BA66",
+          "icaoNumber": "BAW66"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "16",
+        "scheduledTime": "2026-12-20 18:35:00"
+      },
+      "arrival": {
+        "iataCode": "LHR",
+        "icaoCode": "EGLL",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 06:35:00"
+      },
+      "aircraft": {
+        "modelCode": "A35K",
+        "modelText": "Airbus A350-1041"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "6911",
+        "iataNumber": "AA6911",
+        "icaoNumber": "AAL6911"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "British Airways",
+          "iataCode": "BA",
+          "icaoCode": "BAW"
+        },
+        "flight": {
+          "number": "66",
+          "iataNumber": "BA66",
+          "icaoNumber": "BAW66"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "16",
+        "scheduledTime": "2026-12-20 18:35:00"
+      },
+      "arrival": {
+        "iataCode": "LHR",
+        "icaoCode": "EGLL",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 06:35:00"
+      },
+      "aircraft": {
+        "modelCode": "A35K",
+        "modelText": "Airbus A350-1041"
+      },
+      "airline": {
+        "name": "IBERIA",
+        "iataCode": "IB",
+        "icaoCode": "IBE"
+      },
+      "flight": {
+        "number": "3518",
+        "iataNumber": "IB3518",
+        "icaoNumber": "IBE3518"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "British Airways",
+          "iataCode": "BA",
+          "icaoCode": "BAW"
+        },
+        "flight": {
+          "number": "66",
+          "iataNumber": "BA66",
+          "icaoNumber": "BAW66"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "16",
+        "scheduledTime": "2026-12-20 18:35:00"
+      },
+      "arrival": {
+        "iataCode": "LHR",
+        "icaoCode": "EGLL",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 06:35:00"
+      },
+      "aircraft": {
+        "modelCode": "A35K",
+        "modelText": "Airbus A350-1041"
+      },
+      "airline": {
+        "name": "British Airways",
+        "iataCode": "BA",
+        "icaoCode": "BAW"
+      },
+      "flight": {
+        "number": "66",
+        "iataNumber": "BA66",
+        "icaoNumber": "BAW66"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 18:35:00"
+      },
+      "arrival": {
+        "iataCode": "ZRH",
+        "icaoCode": "LSZH",
+        "terminal": "2",
+        "gate": "",
+        "scheduledTime": "2026-12-20 08:15:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "Finnair",
+        "iataCode": "AY",
+        "icaoCode": "FIN"
+      },
+      "flight": {
+        "number": "3768",
+        "iataNumber": "AY3768",
+        "icaoNumber": "FIN3768"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "92",
+          "iataNumber": "AA92",
+          "icaoNumber": "AAL92"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 18:35:00"
+      },
+      "arrival": {
+        "iataCode": "ZRH",
+        "icaoCode": "LSZH",
+        "terminal": "2",
+        "gate": "",
+        "scheduledTime": "2026-12-20 08:15:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "92",
+        "iataNumber": "AA92",
+        "icaoNumber": "AAL92"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "22",
+        "scheduledTime": "2026-12-20 18:45:00"
+      },
+      "arrival": {
+        "iataCode": "FCO",
+        "icaoCode": "LIRF",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 09:00:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "Finnair",
+        "iataCode": "AY",
+        "icaoCode": "FIN"
+      },
+      "flight": {
+        "number": "3800",
+        "iataNumber": "AY3800",
+        "icaoNumber": "FIN3800"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "718",
+          "iataNumber": "AA718",
+          "icaoNumber": "AAL718"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "22",
+        "scheduledTime": "2026-12-20 18:45:00"
+      },
+      "arrival": {
+        "iataCode": "FCO",
+        "icaoCode": "LIRF",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 09:00:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "British Airways",
+        "iataCode": "BA",
+        "icaoCode": "BAW"
+      },
+      "flight": {
+        "number": "1575",
+        "iataNumber": "BA1575",
+        "icaoNumber": "BAW1575"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "718",
+          "iataNumber": "AA718",
+          "icaoNumber": "AAL718"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "22",
+        "scheduledTime": "2026-12-20 18:45:00"
+      },
+      "arrival": {
+        "iataCode": "FCO",
+        "icaoCode": "LIRF",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 09:00:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "IBERIA",
+        "iataCode": "IB",
+        "icaoCode": "IBE"
+      },
+      "flight": {
+        "number": "4658",
+        "iataNumber": "IB4658",
+        "icaoNumber": "IBE4658"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "718",
+          "iataNumber": "AA718",
+          "icaoNumber": "AAL718"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "22",
+        "scheduledTime": "2026-12-20 18:45:00"
+      },
+      "arrival": {
+        "iataCode": "FCO",
+        "icaoCode": "LIRF",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 09:00:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "718",
+        "iataNumber": "AA718",
+        "icaoNumber": "AAL718"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 19:50:00"
+      },
+      "arrival": {
+        "iataCode": "CDG",
+        "icaoCode": "LFPG",
+        "terminal": "2a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 09:10:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "Finnair",
+        "iataCode": "AY",
+        "icaoCode": "FIN"
+      },
+      "flight": {
+        "number": "3818",
+        "iataNumber": "AY3818",
+        "icaoNumber": "FIN3818"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "754",
+          "iataNumber": "AA754",
+          "icaoNumber": "AAL754"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 19:50:00"
+      },
+      "arrival": {
+        "iataCode": "CDG",
+        "icaoCode": "LFPG",
+        "terminal": "2a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 09:10:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "British Airways",
+        "iataCode": "BA",
+        "icaoCode": "BAW"
+      },
+      "flight": {
+        "number": "1615",
+        "iataNumber": "BA1615",
+        "icaoNumber": "BAW1615"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "754",
+          "iataNumber": "AA754",
+          "icaoNumber": "AAL754"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 19:50:00"
+      },
+      "arrival": {
+        "iataCode": "CDG",
+        "icaoCode": "LFPG",
+        "terminal": "2a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 09:10:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "IBERIA",
+        "iataCode": "IB",
+        "icaoCode": "IBE"
+      },
+      "flight": {
+        "number": "4679",
+        "iataNumber": "IB4679",
+        "icaoNumber": "IBE4679"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "754",
+          "iataNumber": "AA754",
+          "icaoNumber": "AAL754"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 19:50:00"
+      },
+      "arrival": {
+        "iataCode": "CDG",
+        "icaoCode": "LFPG",
+        "terminal": "2a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 09:10:00"
+      },
+      "aircraft": {
+        "modelCode": "B788",
+        "modelText": "Boeing 787-8 Dreamliner"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "754",
+        "iataNumber": "AA754",
+        "icaoNumber": "AAL754"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "b",
+        "gate": "",
+        "scheduledTime": "2026-12-20 19:15:00"
+      },
+      "arrival": {
+        "iataCode": "FLL",
+        "icaoCode": "KFLL",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 22:11:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX"
+      },
+      "airline": {
+        "name": "British Airways",
+        "iataCode": "BA",
+        "icaoCode": "BAW"
+      },
+      "flight": {
+        "number": "5394",
+        "iataNumber": "BA5394",
+        "icaoNumber": "BAW5394"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "1864",
+          "iataNumber": "AA1864",
+          "icaoNumber": "AAL1864"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "b",
+        "gate": "",
+        "scheduledTime": "2026-12-20 19:15:00"
+      },
+      "arrival": {
+        "iataCode": "FLL",
+        "icaoCode": "KFLL",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 22:11:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX"
+      },
+      "airline": {
+        "name": "Qatar Airways",
+        "iataCode": "QR",
+        "icaoCode": "QTR"
+      },
+      "flight": {
+        "number": "2311",
+        "iataNumber": "QR2311",
+        "icaoNumber": "QTR2311"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "American Airlines",
+          "iataCode": "AA",
+          "icaoCode": "AAL"
+        },
+        "flight": {
+          "number": "1864",
+          "iataNumber": "AA1864",
+          "icaoNumber": "AAL1864"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "b",
+        "gate": "",
+        "scheduledTime": "2026-12-20 19:15:00"
+      },
+      "arrival": {
+        "iataCode": "FLL",
+        "icaoCode": "KFLL",
+        "terminal": "3",
+        "gate": "",
+        "scheduledTime": "2026-12-20 22:11:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "1864",
+        "iataNumber": "AA1864",
+        "icaoNumber": "AAL1864"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "e",
+        "gate": "e5",
+        "scheduledTime": "2026-12-20 08:44:00"
+      },
+      "arrival": {
+        "iataCode": "CLT",
+        "icaoCode": "KCLT",
+        "terminal": "",
+        "gate": "a31",
+        "scheduledTime": "2026-12-20 10:40:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-271NX"
+      },
+      "airline": {
+        "name": "Volaris",
+        "iataCode": "Y4",
+        "icaoCode": "VOI"
+      },
+      "flight": {
+        "number": "2384",
+        "iataNumber": "Y42384",
+        "icaoNumber": "VOI2384"
+      },
+      "codeshared": {
+        "airline": {
+          "name": "Frontier Airlines, Inc.",
+          "iataCode": "F9",
+          "icaoCode": "FFT"
+        },
+        "flight": {
+          "number": "2387",
+          "iataNumber": "F92387",
+          "icaoNumber": "FFT2387"
+        }
+      }
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "e",
+        "gate": "e5",
+        "scheduledTime": "2026-12-20 08:44:00"
+      },
+      "arrival": {
+        "iataCode": "CLT",
+        "icaoCode": "KCLT",
+        "terminal": "",
+        "gate": "a31",
+        "scheduledTime": "2026-12-20 10:40:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-271NX"
+      },
+      "airline": {
+        "name": "Frontier Airlines, Inc.",
+        "iataCode": "F9",
+        "icaoCode": "FFT"
+      },
+      "flight": {
+        "number": "2387",
+        "iataNumber": "F92387",
+        "icaoNumber": "FFT2387"
+      },
+      "codeshared": null
+    },
+    {
+      "weekday": "7",
+      "departure": {
+        "iataCode": "PHL",
+        "icaoCode": "KPHL",
+        "terminal": "a",
+        "gate": "",
+        "scheduledTime": "2026-12-20 08:10:00"
+      },
+      "arrival": {
+        "iataCode": "AUA",
+        "icaoCode": "TNCA",
+        "terminal": "",
+        "gate": "",
+        "scheduledTime": "2026-12-20 13:45:00"
+      },
+      "aircraft": {
+        "modelCode": "A21N",
+        "modelText": "Airbus A321-253NX"
+      },
+      "airline": {
+        "name": "American Airlines",
+        "iataCode": "AA",
+        "icaoCode": "AAL"
+      },
+      "flight": {
+        "number": "870",
+        "iataNumber": "AA870",
+        "icaoNumber": "AAL870"
+      },
+      "codeshared": null
+    }
+  ]
+}
