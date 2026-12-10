@@ -350,12 +350,14 @@ app.get("/api/trips/:tripId/activities", (req, res) => {
   console.log(`Getting activities for trip ${tripId}`);
   pool
     .query(
-      `SELECT activities.*, locations.locationName
+      // isMyActivity enables/disables deletion for the activity.
+      `SELECT activities.*, locations.locationName,
+              activities.createdByUser = $2 AS isMyActivity
        FROM activities
        LEFT JOIN locations ON locations.locationId = activities.locationId
        WHERE tripId = $1
        ORDER BY activityDate, startTime`,
-      [tripId],
+      [tripId, req.userId],
     )
     .then((result) => {
       console.log(`Found ${result.rows.length} activities for trip ${tripId}:`, result.rows);
@@ -537,6 +539,44 @@ app.post("/api/trips/:tripId/notes", (req, res) => {
     });
 });
 
+// API: Delete an activity. Only the person who added it can delete it.
+app.delete("/api/trips/:tripId/activities/:activityId", (req, res) => {
+  let tripId = req.params.tripId;
+  let activityId = req.params.activityId;
+
+  // activityId must be only digits, same check as checkTripId
+  if (!/^\d+$/.test(activityId)) {
+    console.log(`Invalid activity id: ${activityId}`);
+    return res.status(400).json({ error: "Activity id must be a whole number" });
+  }
+
+  console.log(`User ${req.userId} deleting activity ${activityId} from trip ${tripId}`);
+  pool
+    .query(`SELECT createdByUser FROM activities WHERE activityId = $1 AND tripId = $2`, [
+      activityId,
+      tripId,
+    ])
+    .then((result) => getOneRow(result))
+    .then((activity) => {
+      if (!activity) {
+        console.log(`No activity ${activityId} in trip ${tripId}`);
+        return res.status(404).json({ error: "Activity not found" });
+      }
+      if (Number(activity.createdbyuser) !== req.userId) {
+        console.log(`User ${req.userId} tried to delete someone else's activity ${activityId}`);
+        return res.status(403).json({ error: "You can only delete activities you added" });
+      }
+      return pool.query(`DELETE FROM activities WHERE activityId = $1`, [activityId]).then(() => {
+        console.log(`Deleted activity ${activityId}`);
+        res.status(204).send();
+      });
+    })
+    .catch((error) => {
+      console.log("The following error occured:", error);
+      res.status(500).send();
+    });
+});
+
 // API: Delete a note. Only the person who wrote it can delete it.
 app.delete("/api/trips/:tripId/notes/:noteId", (req, res) => {
   let tripId = req.params.tripId;
@@ -564,7 +604,6 @@ app.delete("/api/trips/:tripId/notes/:noteId", (req, res) => {
       }
       return pool.query(`DELETE FROM tripNotes WHERE noteId = $1`, [noteId]).then(() => {
         console.log(`Deleted note ${noteId}`);
-        // 204 = worked, nothing to send back
         res.status(204).send();
       });
     })
