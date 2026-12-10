@@ -30,8 +30,15 @@ app.use("/css", express.static("../node_modules/water.css/out"));
 app.use("/css", express.static("public/globalComponents/css"));
 app.use("/js", express.static("public/globalComponents/js"));
 
-const { requireLogin, checkTripId, checkUserId, requireMember, requireCreator } =
-  require("./middleware")(pool);
+const {
+  requireLogin,
+  checkTripId,
+  checkUserId,
+  requireMember,
+  requireCreator,
+  checkActivityId,
+  requireActivityCreator,
+} = require("./middleware")(pool);
 
 /*
  * pool.query returns a object with potentially multiple rows (even if querying one thing),
@@ -79,11 +86,21 @@ function wasPopulated(value) {
 }
 
 function getActivityError(body) {
-  let { activityName, category, locationId, activityDate, startTime, durationMinutes, cost } = body;
+  let {
+    activityName,
+    category,
+    locationId,
+    activityDate,
+    startTime,
+    durationMinutes,
+    cost,
+    memberIds,
+  } = body;
   if (typeof activityName !== "string" || activityName.trim() === "" || activityName.length > 255) {
     return "Activity name is required (up to 255 characters)";
   }
-  // Everything else can be empty, so before doing validation check if it was populated.
+  // Everything else is optional, so before doing validation check if it was even populated.
+
   if (!wasPopulated(category) && (typeof category !== "string" || category.length > 30)) {
     return "Category must be up to 30 characters";
   }
@@ -104,6 +121,49 @@ function getActivityError(body) {
   }
   if (!wasPopulated(cost) && !(Number(cost) >= 0)) {
     return "Cost must be a number 0 or more";
+  }
+  if (
+    !Array.isArray(memberIds) ||
+    memberIds.length === 0 ||
+    !memberIds.every((memberId) => /^\d+$/.test(String(memberId)))
+  ) {
+    return "Pick at least one member the activity is for";
+  }
+  return null;
+}
+
+// The activity's values from a request body that passed getActivityError, with defaults filled in
+function getActivityValues(body) {
+  return {
+    activityName: body.activityName.trim(),
+    category: wasPopulated(body.category) ? null : body.category,
+    locationId: wasPopulated(body.locationId) ? null : body.locationId,
+    activityDate: wasPopulated(body.activityDate) ? null : body.activityDate,
+    startTime: wasPopulated(body.startTime) ? null : body.startTime,
+    durationMinutes: wasPopulated(body.durationMinutes) ? 30 : Number(body.durationMinutes),
+    cost: wasPopulated(body.cost) ? 0 : Number(body.cost),
+    // Each member once, as numbers
+    memberIds: [...new Set(body.memberIds.map(Number))],
+  };
+}
+
+// Resolves to true if every id in memberIds is a member of the trip
+function areTripMembers(tripId, memberIds) {
+  return pool
+    .query(`SELECT count(*) FROM tripMembers WHERE tripId = $1 AND userId = ANY($2::bigint[])`, [
+      tripId,
+      memberIds,
+    ])
+    .then((result) => Number(getOneRow(result).count) === memberIds.length);
+}
+
+function getBudgetError(body) {
+  let { category, amount } = body;
+  if (typeof category !== "string" || category.trim() === "" || category.length > 30) {
+    return "Category is required (up to 30 characters)";
+  }
+  if (wasPopulated(amount) || !(Number(amount) >= 0)) {
+    return "Budget must be a number 0 or more";
   }
   return null;
 }
@@ -256,6 +316,12 @@ app.use("/api", requireLogin);
  */
 app.use("/api/trips/:tripId", checkTripId, requireMember);
 
+/* Applies the middleware on every activity/* request (edit or deleting).
+ * Checks that activityId is valid, and that the
+ * current user is the creator.
+ */
+app.use("/api/trips/:tripId/activities/:activityId", checkActivityId, requireActivityCreator);
+
 // API: User name for the logged in user
 app.get("/api/userInfo", (req, res) => {
   pool
@@ -386,10 +452,21 @@ app.get("/api/trips/:tripId/activities", (req, res) => {
   pool
     .query(
       // isMyActivity enables/disables deletion for the activity.
-      `SELECT activities.*, locations.locationName,
-              activities.createdByUser = $2 AS isMyActivity
+      // members: who to apply the cost for the activity for.
+      `WITH memberLists AS (
+         SELECT activityMembers.activityId,
+                json_agg(json_build_object('userid', users.userId, 'username', users.username)
+                         ORDER BY users.username) AS members
+         FROM activityMembers
+         JOIN users ON users.userId = activityMembers.userId
+         GROUP BY activityMembers.activityId
+       )
+       SELECT activities.*, locations.locationName,
+              activities.createdByUser = $2 AS isMyActivity,
+              COALESCE(memberLists.members, '[]') AS members
        FROM activities
        LEFT JOIN locations ON locations.locationId = activities.locationId
+       LEFT JOIN memberLists ON memberLists.activityId = activities.activityId
        WHERE tripId = $1
        ORDER BY activityDate, startTime`,
       [tripId, req.userId],
@@ -583,38 +660,114 @@ app.post("/api/trips/:tripId/activities", (req, res) => {
     console.log(`Invalid activity: ${activityError}`);
     return res.status(400).json({ error: activityError });
   }
+  let activity = getActivityValues(body);
 
-  let activityName = body.activityName.trim();
-  let category = wasPopulated(body.category) ? null : body.category;
-  let locationId = wasPopulated(body.locationId) ? null : body.locationId;
-  let activityDate = wasPopulated(body.activityDate) ? null : body.activityDate;
-  let startTime = wasPopulated(body.startTime) ? null : body.startTime;
-  let durationMinutes = wasPopulated(body.durationMinutes) ? 30 : Number(body.durationMinutes);
-  let cost = wasPopulated(body.cost) ? 0 : Number(body.cost);
+  console.log(`Adding activity ${activity.activityName} to trip ${tripId}`);
+  areTripMembers(tripId, activity.memberIds)
+    .then((allOnTrip) => {
+      if (!allOnTrip) {
+        console.log(`Some of ${activity.memberIds} aren't on trip ${tripId}`);
+        return res.status(400).json({ error: "Everyone picked must be a member of this trip" });
+      }
+      return pool
+        .query(
+          // Adds the activity, then one activityMembers row per member, in one query.
+          // unnest turns the list of member ids into rows.
+          `WITH newActivity AS (
+             INSERT INTO activities
+               (tripId, createdByUser, activityName, category, locationId, activityDate, startTime, durationMinutes, cost)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+             RETURNING activityId
+           ),
+           newMembers AS (
+             INSERT INTO activityMembers (activityId, tripId, userId)
+             SELECT newActivity.activityId, $1, memberId
+             FROM newActivity, unnest($10::bigint[]) AS memberId
+           )
+           SELECT activityId FROM newActivity`,
+          [
+            tripId,
+            req.userId,
+            activity.activityName,
+            activity.category,
+            activity.locationId,
+            activity.activityDate,
+            activity.startTime,
+            activity.durationMinutes,
+            activity.cost,
+            activity.memberIds,
+          ],
+        )
+        .then((result) => getOneRow(result).activityid)
+        .then((newActivityId) => {
+          console.log(`Added activity ${activity.activityName} with id ${newActivityId}`);
+          res.status(201).json({ activityId: newActivityId });
+        });
+    })
+    .catch((error) => {
+      console.log("The following error occured:", error);
+      res.status(500).send();
+    });
+});
 
-  console.log(`Adding activity ${activityName} to trip ${tripId}`);
-  pool
-    .query(
-      `INSERT INTO activities
-         (tripId, createdByUser, activityName, category, locationId, activityDate, startTime, durationMinutes, cost)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-       RETURNING activityId`,
-      [
-        tripId,
-        req.userId,
-        activityName,
-        category,
-        locationId,
-        activityDate,
-        startTime,
-        durationMinutes,
-        cost,
-      ],
-    )
-    .then((result) => getOneRow(result).activityid)
-    .then((newActivityId) => {
-      console.log(`Added activity ${activityName} with id ${newActivityId}`);
-      res.status(201).json({ activityId: newActivityId });
+// API: Edit an existing activity, (only the person who added it can edit)
+app.put("/api/trips/:tripId/activities/:activityId", (req, res) => {
+  // activityId was checked, and the user confirmed as the activity's creator, by the middleware
+  let tripId = req.params.tripId;
+  let activityId = req.params.activityId;
+
+  let body = req.body || {};
+  let activityError = getActivityError(body);
+  if (activityError) {
+    console.log(`Invalid activity: ${activityError}`);
+    return res.status(400).json({ error: activityError });
+  }
+  let activity = getActivityValues(body);
+
+  console.log(`User ${req.userId} editing activity ${activityId} on trip ${tripId}`);
+  areTripMembers(tripId, activity.memberIds)
+    .then((allOnTrip) => {
+      if (!allOnTrip) {
+        console.log(`Some of ${activity.memberIds} aren't on trip ${tripId}`);
+        return res.status(400).json({ error: "Everyone picked must be a member of this trip" });
+      }
+      return pool
+        .query(
+          // Updates the activity, removes or adds members who where selected/deselected
+          `WITH updated AS (
+             UPDATE activities
+             SET activityName = $3, category = $4, locationId = $5, activityDate = $6,
+                 startTime = $7, durationMinutes = $8, cost = $9
+             WHERE activityId = $1 AND tripId = $2
+             RETURNING activityId
+           ),
+           removedMembers AS (
+             DELETE FROM activityMembers
+             WHERE activityId = $1 AND NOT (userId = ANY($10::bigint[]))
+           ),
+           addedMembers AS (
+             INSERT INTO activityMembers (activityId, tripId, userId)
+             SELECT $1, $2, memberId FROM unnest($10::bigint[]) AS memberId
+             ON CONFLICT DO NOTHING
+           )
+           SELECT activityId FROM updated`,
+          [
+            activityId,
+            tripId,
+            activity.activityName,
+            activity.category,
+            activity.locationId,
+            activity.activityDate,
+            activity.startTime,
+            activity.durationMinutes,
+            activity.cost,
+            activity.memberIds,
+          ],
+        )
+        .then(() => {
+          console.log(`Updated activity ${activityId}`);
+          res.json({ activityId });
+        });
     })
     .catch((error) => {
       console.log("The following error occured:", error);
@@ -627,32 +780,12 @@ app.delete("/api/trips/:tripId/activities/:activityId", (req, res) => {
   let tripId = req.params.tripId;
   let activityId = req.params.activityId;
 
-  // activityId must be only digits, same check as checkTripId
-  if (!/^\d+$/.test(activityId)) {
-    console.log(`Invalid activity id: ${activityId}`);
-    return res.status(400).json({ error: "Activity id must be a whole number" });
-  }
-
   console.log(`User ${req.userId} deleting activity ${activityId} from trip ${tripId}`);
   pool
-    .query(`SELECT createdByUser FROM activities WHERE activityId = $1 AND tripId = $2`, [
-      activityId,
-      tripId,
-    ])
-    .then((result) => getOneRow(result))
-    .then((activity) => {
-      if (!activity) {
-        console.log(`No activity ${activityId} in trip ${tripId}`);
-        return res.status(404).json({ error: "Activity not found" });
-      }
-      if (Number(activity.createdbyuser) !== req.userId) {
-        console.log(`User ${req.userId} tried to delete someone else's activity ${activityId}`);
-        return res.status(403).json({ error: "You can only delete activities you added" });
-      }
-      return pool.query(`DELETE FROM activities WHERE activityId = $1`, [activityId]).then(() => {
-        console.log(`Deleted activity ${activityId}`);
-        res.status(204).send();
-      });
+    .query(`DELETE FROM activities WHERE activityId = $1`, [activityId])
+    .then(() => {
+      console.log(`Deleted activity ${activityId}`);
+      res.status(204).send();
     })
     .catch((error) => {
       console.log("The following error occured:", error);
