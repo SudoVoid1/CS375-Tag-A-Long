@@ -1,4 +1,5 @@
 DROP TABLE IF EXISTS activityMembers CASCADE;
+DROP TABLE IF EXISTS categoryBudgets CASCADE;
 DROP TABLE IF EXISTS airports CASCADE;
 DROP TABLE IF EXISTS sessions CASCADE;
 DROP TABLE IF EXISTS tripNotes CASCADE;
@@ -95,6 +96,18 @@ CREATE TABLE tripNotes (
     createdAt TIMESTAMPTZ NOT NULL DEFAULT now(),
     FOREIGN KEY (tripId, userId) REFERENCES tripMembers(tripId, userId) ON DELETE CASCADE
 );
+-- Each trip member's budget for a category (food, sights, etc.)
+CREATE TABLE categoryBudgets (
+    budgetId BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    tripId BIGINT NOT NULL,
+    userId BIGINT NOT NULL,
+    category VARCHAR(30) NOT NULL,
+    amount NUMERIC(10, 2) NOT NULL,
+    FOREIGN KEY (tripId, userId) REFERENCES tripMembers(tripId, userId) ON DELETE CASCADE,
+    CONSTRAINT nonNegativeCategoryBudget CHECK (amount >= 0)
+);
+-- One budget per category per member, allows for easier sorting by category.
+CREATE UNIQUE INDEX oneBudgetPerCategory ON categoryBudgets (tripId, userId, lower(category));
 -- Larger airports people can pick from on the Travel page.
 -- iataCode is the 3 letter code the flight API uses (PHL, JFK, ...).
 CREATE TABLE airports (
