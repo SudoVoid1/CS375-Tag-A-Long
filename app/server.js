@@ -73,6 +73,41 @@ function getSignupError(body) {
   return null;
 }
 
+// Optional fields count as empty when they're missing or left blank
+function wasPopulated(value) {
+  return value === undefined || value === null || value === "";
+}
+
+function getActivityError(body) {
+  let { activityName, category, locationId, activityDate, startTime, durationMinutes, cost } = body;
+  if (typeof activityName !== "string" || activityName.trim() === "" || activityName.length > 255) {
+    return "Activity name is required (up to 255 characters)";
+  }
+  // Everything else can be empty, so before doing validation check if it was populated.
+  if (!wasPopulated(category) && (typeof category !== "string" || category.length > 30)) {
+    return "Category must be up to 30 characters";
+  }
+  if (!wasPopulated(locationId) && !/^\d+$/.test(String(locationId))) {
+    return "Location is not valid";
+  }
+  if (!wasPopulated(activityDate) && !/^\d{4}-\d{2}-\d{2}$/.test(String(activityDate))) {
+    return "Date is not valid";
+  }
+  if (!wasPopulated(startTime) && !/^\d{2}:\d{2}(:\d{2})?$/.test(String(startTime))) {
+    return "Time is not valid";
+  }
+  if (
+    !wasPopulated(durationMinutes) &&
+    !(Number.isInteger(Number(durationMinutes)) && Number(durationMinutes) > 0)
+  ) {
+    return "Duration must be a whole number of minutes above 0";
+  }
+  if (!wasPopulated(cost) && !(Number(cost) >= 0)) {
+    return "Cost must be a number 0 or more";
+  }
+  return null;
+}
+
 /*
  * Saves a new session for the user and token.
  */
@@ -532,6 +567,54 @@ app.post("/api/trips/:tripId/notes", (req, res) => {
     .then((createdNoteId) => {
       console.log(`A new note "${noteText}" was created with id ${createdNoteId}`);
       res.status(201).json({ noteId: createdNoteId });
+    })
+    .catch((error) => {
+      console.log("The following error occured:", error);
+      res.status(500).send();
+    });
+});
+
+// API: Add an activity to a trip's itinerary
+app.post("/api/trips/:tripId/activities", (req, res) => {
+  let tripId = req.params.tripId;
+  let body = req.body || {};
+  let activityError = getActivityError(body);
+  if (activityError) {
+    console.log(`Invalid activity: ${activityError}`);
+    return res.status(400).json({ error: activityError });
+  }
+
+  let activityName = body.activityName.trim();
+  let category = wasPopulated(body.category) ? null : body.category;
+  let locationId = wasPopulated(body.locationId) ? null : body.locationId;
+  let activityDate = wasPopulated(body.activityDate) ? null : body.activityDate;
+  let startTime = wasPopulated(body.startTime) ? null : body.startTime;
+  let durationMinutes = wasPopulated(body.durationMinutes) ? 30 : Number(body.durationMinutes);
+  let cost = wasPopulated(body.cost) ? 0 : Number(body.cost);
+
+  console.log(`Adding activity ${activityName} to trip ${tripId}`);
+  pool
+    .query(
+      `INSERT INTO activities
+         (tripId, createdByUser, activityName, category, locationId, activityDate, startTime, durationMinutes, cost)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+       RETURNING activityId`,
+      [
+        tripId,
+        req.userId,
+        activityName,
+        category,
+        locationId,
+        activityDate,
+        startTime,
+        durationMinutes,
+        cost,
+      ],
+    )
+    .then((result) => getOneRow(result).activityid)
+    .then((newActivityId) => {
+      console.log(`Added activity ${activityName} with id ${newActivityId}`);
+      res.status(201).json({ activityId: newActivityId });
     })
     .catch((error) => {
       console.log("The following error occured:", error);

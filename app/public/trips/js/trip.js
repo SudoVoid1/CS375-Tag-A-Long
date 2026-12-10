@@ -57,6 +57,10 @@ function loadTrip() {
 
       // Allow the owner to add/remove member down the line.
       isCreator = trip.iscreator;
+
+      // Define the start/end of the trip for itinerary to use.
+      tripStartDate = trip.startdatetime;
+      tripEndDate = trip.enddatetime;
       addMemberCard.hidden = !isCreator;
     })
     .then(() => {
@@ -65,6 +69,8 @@ function loadTrip() {
       //...
       loadMembers();
       loadNotes();
+      loadActivities();
+      loadActivityLocations();
     })
     .catch((error) => console.log(error));
 }
