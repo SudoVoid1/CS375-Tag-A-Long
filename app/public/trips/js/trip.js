@@ -70,7 +70,9 @@ function loadTrip() {
       loadMembers();
       loadNotes();
       loadActivities();
+      loadBudget();
       loadActivityLocations();
+      loadMemberChoices();
     })
     .catch((error) => console.log(error));
 }

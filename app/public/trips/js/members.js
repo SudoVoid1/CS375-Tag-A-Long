@@ -52,6 +52,7 @@ function addMember() {
         // Set the input field back to blank and reload the member list.
         usernameField.value = "";
         loadMembers();
+        loadMemberChoices();
       } else {
         response.json().then((body) => (message.textContent = body.error));
       }
@@ -71,8 +72,12 @@ function deleteMember(member) {
   fetch(`/api/trips/${tripId}/members/${member.userid}`, { method: "DELETE" })
     .then((response) => {
       if (response.ok) {
+        // Reload all the shared items.
         loadMembers();
+        loadMemberChoices();
         loadNotes();
+        loadActivities();
+        loadBudget();
       } else {
         response.json().then((body) => (message.textContent = body.error));
       }
