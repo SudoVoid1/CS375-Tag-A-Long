@@ -2,7 +2,9 @@ require("dotenv").config({ path: __dirname + "/../.env" });
 const pg = require("pg");
 const express = require("express");
 const app = express();
-const PORT = process.env.PORT || 3000;
+console.log(process.env)
+const PORT = process.env.web_port || 3000;
+console.log(process.env.web_port, PORT);
 
 const Pool = pg.Pool;
 const pool = new Pool(process.env);
@@ -621,6 +623,11 @@ app.get("/login", (req, res) => {
 // Routing: send the user to signup.html page.
 app.get("/signup", (req, res) => {
   res.sendFile(__dirname + "/public/userAuth/signup.html");
+});
+
+// Routing: send the user to profile.html page.
+app.get("/profile", (req, res) => {
+  res.sendFile(__dirname + "/public/userProfile/profile.html");
 });
 
 app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
