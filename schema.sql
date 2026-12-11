@@ -101,7 +101,6 @@ CREATE TABLE tripNotes (
     createdAt TIMESTAMPTZ NOT NULL DEFAULT now(),
     FOREIGN KEY (tripId, userId) REFERENCES tripMembers(tripId, userId) ON DELETE CASCADE
 );
-<<<<<<< HEAD
 -- Each trip member's budget for a category (food, sights, etc.)
 CREATE TABLE categoryBudgets (
     budgetId BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -116,9 +115,6 @@ CREATE TABLE categoryBudgets (
 CREATE UNIQUE INDEX oneBudgetPerCategory ON categoryBudgets (tripId, userId, lower(category));
 -- Larger airports people can pick from on the Travel page.
 -- iataCode is the 3 letter code the flight API uses (PHL, JFK, ...).
-=======
-
->>>>>>> ffabcc2530ede46c2ec63078533c879329b79ee5
 CREATE TABLE airports (
     iataCode CHAR(3) PRIMARY KEY,
     airportName VARCHAR(255) NOT NULL,
