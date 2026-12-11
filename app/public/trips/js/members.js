@@ -72,12 +72,8 @@ function deleteMember(member) {
         loadMembers();
         loadMemberChoices();
         loadNotes();
-<<<<<<< HEAD
         loadActivities();
         loadBudget();
-=======
-      loadSavedFlights();
->>>>>>> ffabcc2530ede46c2ec63078533c879329b79ee5
       } else {
         response.json().then((body) => (message.textContent = body.error));
       }

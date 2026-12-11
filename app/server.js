@@ -878,7 +878,7 @@ app.get("/api/trips/:tripId/budget/shared", (req, res) => {
          WHERE travelPlans.tripId = $1
          GROUP BY travelPlanMembers.travelPlanId
        ),
-       AS (
+       shares AS (
          SELECT activityMembers.userId,
                 lower(COALESCE(activities.category, 'Uncategorized')) AS category,
                 activities.cost / memberCounts.memberCount AS share
