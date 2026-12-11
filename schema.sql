@@ -73,6 +73,8 @@ CREATE TABLE activities (
     startTime TIME,
     durationMinutes INT NOT NULL DEFAULT 30,
     cost NUMERIC(10, 2) NOT NULL DEFAULT 0,
+    -- things that count towards spending but arent a dated activity
+    isItem BOOLEAN NOT NULL DEFAULT false,
     createdAt TIMESTAMPTZ NOT NULL DEFAULT now(),
     FOREIGN KEY (tripId, createdByUser) REFERENCES tripMembers(tripId, userId) ON DELETE CASCADE,
     FOREIGN KEY (locationId) REFERENCES locations(locationId) ON DELETE

@@ -2,7 +2,7 @@ require("dotenv").config({ path: __dirname + "/../.env" });
 const pg = require("pg");
 const express = require("express");
 const app = express();
-console.log(process.env)
+console.log(process.env);
 const PORT = process.env.web_port || 3000;
 console.log(process.env.web_port, PORT);
 
@@ -146,6 +146,7 @@ function getActivityValues(body) {
     cost: wasPopulated(body.cost) ? 0 : Number(body.cost),
     // Each member once, as numbers
     memberIds: [...new Set(body.memberIds.map(Number))],
+    isItem: body.isItem === true,
   };
 }
 
@@ -769,8 +770,8 @@ app.post("/api/trips/:tripId/activities", (req, res) => {
           // unnest turns the list of member ids into rows.
           `WITH newActivity AS (
              INSERT INTO activities
-               (tripId, createdByUser, activityName, category, locationId, activityDate, startTime, durationMinutes, cost)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+               (tripId, createdByUser, activityName, category, locationId, activityDate, startTime, durationMinutes, cost, isItem)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $11)
              RETURNING activityId
            ),
            newMembers AS (
@@ -790,6 +791,7 @@ app.post("/api/trips/:tripId/activities", (req, res) => {
             activity.durationMinutes,
             activity.cost,
             activity.memberIds,
+            activity.isItem,
           ],
         )
         .then((result) => getOneRow(result).activityid)
