@@ -116,8 +116,10 @@ function createMyBudgetRow(row) {
   // Add edit toggle
   let editButtonCell = createTextElement("td", "");
   let isBeingEdited = editingBudgetId === row.budgetid;
-  let editButton = createButton(isBeingEdited ? "Stop editing" : "Edit", () =>
-    toggleBudgetEditing(row, editButton),
+  let editButton = createButton(
+    isBeingEdited ? "Stop editing" : "Edit",
+    () => toggleBudgetEditing(row, editButton),
+    "budget-edit",
   );
   if (isBeingEdited) {
     editingBudgetButton = editButton;
@@ -126,7 +128,7 @@ function createMyBudgetRow(row) {
   tableRow.appendChild(editButtonCell);
 
   let removeButtonCell = createTextElement("td", "");
-  removeButtonCell.appendChild(createButton("Remove", () => removeBudget(row)));
+  removeButtonCell.appendChild(createButton("Remove", () => removeBudget(row), "budget-remove"));
   tableRow.appendChild(removeButtonCell);
   return tableRow;
 }
@@ -159,11 +161,8 @@ function createTripMemberBudgetRow(row) {
 }
 
 /*
- * Fills in one shared cost (one member's share of a category, from /budget/shared)
- * in your table (if it's yours) and in the trip member table.
- * If the member has no budget for that category, a "No budget" row is added for it.
- * everyoneRows (from /budget/everyone) is used to look up each member's budget,
- * including your own.
+ * Fills in one shared cost (one member's share of a category from the activities)
+ * in the current user and member table
  */
 function addSharedValues(row, everyoneRows) {
   let budget = memberBudgetForCategory(everyoneRows, row.userid, row.category);
@@ -193,11 +192,11 @@ function loadBudget() {
       clearChildren(budgetTable);
       meRows.forEach((row) => budgetTable.appendChild(createMyBudgetRow(row)));
 
-      // All the trip members budgets
+      // The other trip members' budgets (yours are already in the table above)
       clearChildren(everyoneBudgetsTable);
-      everyoneRows.forEach((row) =>
-        everyoneBudgetsTable.appendChild(createTripMemberBudgetRow(row)),
-      );
+      everyoneRows
+        .filter((row) => !row.isme)
+        .forEach((row) => everyoneBudgetsTable.appendChild(createTripMemberBudgetRow(row)));
 
       // The spending amounts from activities (potentially split between members)
       sharedRows.forEach((row) => addSharedValues(row, everyoneRows));
