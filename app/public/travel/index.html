@@ -43,7 +43,6 @@
           <label for="start-date">Departure date</label>
           <input id="start-date" type="date" />
         </div>
-        <!-- Only shown for round trips -->
         <div class="field" id="end-date-field" hidden>
           <label for="end-date">Return date</label>
           <input id="end-date" type="date" />
@@ -53,6 +52,71 @@
     </form>
 
     <p id="search-message" role="alert"></p>
+    <section id="return-options" hidden>
+      <p id="chosen-outbound"></p>
+      <button type="button" id="back-to-outbound-button">Back to outbound flights</button>
+      <button type="button" id="skip-return-button">Skip the return flight</button>
+    </section>
+        <section id="results" hidden>
+      <h2 id="results-title"></h2>
+      <p id="sample-note" hidden>
+        Showing saved sample flights, not live data. The date you picked is ignored in sample mode.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Departs</th>
+            <th>Arrives</th>
+            <th>Duration</th>
+            <th>Airline</th>
+            <th>Flight</th>
+            <th>Aircraft</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="results-table"></tbody>
+      </table>
+      <p id="no-results" hidden>No flights found for that route.</p>
+    </section>
+
+        <section id="save-panel" hidden>
+      <h2>Save this flight</h2>
+      <p id="chosen-flight"></p>
+      <p id="chosen-return" hidden></p>
+
+      <div class="trip-type">
+        <label><input type="radio" name="save-target" value="existing" /> Add to an existing trip</label>
+        <label><input type="radio" name="save-target" value="new" checked /> Create a new trip</label>
+      </div>
+
+      <div class="field" id="existing-trip-field" hidden>
+        <label for="existing-trip">Trip</label>
+        <select id="existing-trip"></select>
+      </div>
+      <div class="field" id="new-trip-field">
+        <label for="new-trip-name">Trip name</label>
+        <input id="new-trip-name" type="text" maxlength="255" />
+      </div>
+
+      <div class="field">
+        <label for="ticket-price">Total ticket price (USD)</label>
+        <input id="ticket-price" type="number" min="0" max="999999" step="0.01" placeholder="0.00" />
+      </div>
+      <div class="field" id="return-price-field" hidden>
+        <label for="return-price">Return flight price (USD)</label>
+        <input id="return-price" type="number" min="0" max="999999" step="0.01" placeholder="0.00" />
+      </div>
+
+      <fieldset id="ticket-members-field" hidden>
+        <legend>Who is this ticket for?</legend>
+        <div id="ticket-members"></div>
+      </fieldset>
+      <p id="split-note"></p>
+
+      <button type="button" id="save-flight-button">Save flight</button>
+      <button type="button" id="cancel-save-button">Cancel</button>
+      <p id="save-message" role="alert"></p>
+    </section>
 
     <script src="/js/navigation.js"></script>
     <script src="/js/accountOptions.js"></script>

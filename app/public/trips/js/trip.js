@@ -15,11 +15,6 @@ function selectSectionToDisplay(selected) {
   });
 }
 
-/*
- * 1. Gets the trip information to display at the top of each section
- * 2. Figures out if your the owner
- * 3. Pre-fetches all the data
- */
 function loadTrip() {
   let name = document.getElementById("name");
   let subtitle = document.getElementById("subtitle");
@@ -46,7 +41,6 @@ function loadTrip() {
       let startDate = formatDate(trip.startdatetime);
       let endDate = formatDate(trip.enddatetime);
 
-      // Include the date if provided
       if (startDate) {
         subtitle.textContent = `${trip.startlocation} - ${trip.endlocation} ${startDate} - ${endDate}`;
         travelRoute.textContent = `From ${trip.startlocation} to ${trip.endlocation}, leaving ${startDate}`;
@@ -55,7 +49,6 @@ function loadTrip() {
         travelRoute.textContent = `From ${trip.startlocation} to ${trip.endlocation}`;
       }
 
-      // Allow the owner to add/remove member down the line.
       isCreator = trip.iscreator;
 
       // Define the start/end of the trip for itinerary to use.
@@ -64,26 +57,25 @@ function loadTrip() {
       addMemberCard.hidden = !isCreator;
     })
     .then(() => {
-      // Pre-fetch all the other data now that we confirmed the user is a owner/member of the trip.
-      //loadxyz()
-      //...
       loadMembers();
       loadNotes();
+<<<<<<< HEAD
       loadActivities();
       loadBudget();
       loadActivityLocations();
       loadMemberChoices();
+=======
+      loadSavedFlights();
+>>>>>>> ffabcc2530ede46c2ec63078533c879329b79ee5
     })
     .catch((error) => console.log(error));
 }
 
-// Clicking a tab unhides that section.
 sectionNames.forEach((sectionName) => {
   document.getElementById(sectionName + "-tab").addEventListener("click", () => {
     selectSectionToDisplay(sectionName);
   });
 });
 
-// Default to the travel page
 selectSectionToDisplay("travel");
 loadTrip();
