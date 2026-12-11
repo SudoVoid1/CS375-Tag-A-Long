@@ -59,14 +59,11 @@ function loadTrip() {
     .then(() => {
       loadMembers();
       loadNotes();
-<<<<<<< HEAD
+      loadSavedFlights();
       loadActivities();
       loadBudget();
       loadActivityLocations();
       loadMemberChoices();
-=======
-      loadSavedFlights();
->>>>>>> ffabcc2530ede46c2ec63078533c879329b79ee5
     })
     .catch((error) => console.log(error));
 }
