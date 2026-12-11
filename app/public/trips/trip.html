@@ -147,6 +147,51 @@
           </thead>
           <tbody id="everyone-budgets-table"></tbody>
         </table>
+
+        <!-- Shared costs ( tickets,pass, etc).  -->
+        <h3 id="item-form-title">Add an item</h3>
+        <div class="form-row">
+          <div class="field">
+            <label for="item-name">Item</label>
+            <input id="item-name" maxlength="255" />
+          </div>
+          <div class="field">
+            <label for="item-category">Category</label>
+            <select id="item-category"></select>
+          </div>
+          <!-- Hidden unless the user want to add a unofficial category -->
+          <div class="field" id="item-category-new-field" hidden>
+            <label for="item-category-new">New category</label>
+            <input id="item-category-new" maxlength="30" />
+          </div>
+          <div class="field">
+            <label for="item-cost">Cost ($)</label>
+            <input id="item-cost" type="number" min="0" step="0.01" />
+          </div>
+        </div>
+        <fieldset>
+          <legend>Who needs this item?</legend>
+          <div id="item-members" class="checkbox-row"></div>
+        </fieldset>
+        <button id="save-item-button">Add item</button>
+        <button id="cancel-item-edit-button" hidden>Cancel</button>
+        <p id="item-message"></p>
+
+        <h3>Items</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Category</th>
+              <th>Cost</th>
+              <th>Split between</th>
+              <th></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="items-table"></tbody>
+        </table>
+        <p id="no-items" hidden>No items yet.</p>
       </section>
 
       <section id="itinerary" hidden>

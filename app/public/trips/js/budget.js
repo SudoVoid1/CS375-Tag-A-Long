@@ -6,6 +6,13 @@ const everyoneBudgetsTable = document.getElementById("everyone-budgets-table");
 let editingBudgetId = null;
 let editingBudgetButton = null;
 
+// Items: costs with no date (train tickets, passes, ...), saved as activities with isItem = true
+const itemsTable = document.getElementById("items-table");
+
+// The item being edited (null when adding a new one), and its Edit button
+let editingItemId = null;
+let editingItemButton = null;
+
 // ---------- Small helpers ----------
 
 // Reads the budget form into the object the server expects
@@ -74,6 +81,47 @@ function resetBudgetForm() {
   document.getElementById("budget-form-title").textContent = "Add a budget";
   document.getElementById("save-budget-button").textContent = "Add budget";
   document.getElementById("cancel-budget-edit-button").hidden = true;
+}
+
+// Reads the item form into the activity the server expects (no date, time or duration)
+function readItemForm() {
+  return {
+    activityName: document.getElementById("item-name").value,
+    category: getCategoryValue("item-category", "item-category-new") || null,
+    cost: document.getElementById("item-cost").value || 0,
+    memberIds: getCheckedMemberIds("item-members"),
+    isItem: true,
+  };
+}
+
+// Fills the item form with an existing item when editing it
+function fillItemForm(item) {
+  document.getElementById("item-name").value = item.activityname;
+  selectCategory("item-category", item.category || "");
+  document.getElementById("item-category-new").value = "";
+  document.getElementById("item-category-new-field").hidden = true;
+  document.getElementById("item-cost").value = item.cost;
+  checkMembers("item-members", item.members);
+}
+
+// Resets to "Add an item" when not editing
+function resetItemForm() {
+  editingItemId = null;
+  if (editingItemButton) {
+    editingItemButton.textContent = "Edit";
+    editingItemButton = null;
+  }
+
+  document.getElementById("item-name").value = "";
+  document.getElementById("item-category").selectedIndex = 0;
+  document.getElementById("item-category-new").value = "";
+  document.getElementById("item-category-new-field").hidden = true;
+  document.getElementById("item-cost").value = "";
+  checkMembers("item-members");
+
+  document.getElementById("item-form-title").textContent = "Add an item";
+  document.getElementById("save-item-button").textContent = "Add item";
+  document.getElementById("cancel-item-edit-button").hidden = true;
 }
 
 function populateBudgetTotals(meRows, sharedRows) {
@@ -160,6 +208,40 @@ function createTripMemberBudgetRow(row) {
   return tableRow;
 }
 
+function createItemRow(item) {
+  let tableRow = document.createElement("tr");
+  let names = item.members.map((member) => member.username);
+  tableRow.appendChild(createTextElement("td", item.activityname));
+  tableRow.appendChild(createTextElement("td", item.category || ""));
+  tableRow.appendChild(createTextElement("td", formatMoney(item.cost)));
+  tableRow.appendChild(createTextElement("td", names.join(", ")));
+
+  // Only the person who added the item can edit or remove it
+  if (!item.ismyactivity) {
+    tableRow.appendChild(createTextElement("td", ""));
+    tableRow.appendChild(createTextElement("td", ""));
+    return tableRow;
+  }
+
+  let editButtonCell = createTextElement("td", "");
+  let isBeingEdited = editingItemId === item.activityid;
+  let editButton = createButton(
+    isBeingEdited ? "Stop editing" : "Edit",
+    () => toggleItemEditing(item, editButton),
+    "budget-edit",
+  );
+  if (isBeingEdited) {
+    editingItemButton = editButton;
+  }
+  editButtonCell.appendChild(editButton);
+  tableRow.appendChild(editButtonCell);
+
+  let removeButtonCell = createTextElement("td", "");
+  removeButtonCell.appendChild(createButton("Remove", () => removeItem(item), "budget-remove"));
+  tableRow.appendChild(removeButtonCell);
+  return tableRow;
+}
+
 /*
  * Fills in one shared cost (one member's share of a category from the activities)
  * in the current user and member table
@@ -210,8 +292,9 @@ function loadBudget() {
     fetch(`/api/trips/${tripId}/budget/me`).then((response) => response.json()),
     fetch(`/api/trips/${tripId}/budget/shared`).then((response) => response.json()),
     fetch(`/api/trips/${tripId}/budget/everyone`).then((response) => response.json()),
+    fetch(`/api/trips/${tripId}/activities`).then((response) => response.json()),
   ])
-    .then(([meRows, sharedRows, everyoneRows]) => {
+    .then(([meRows, sharedRows, everyoneRows, activities]) => {
       // Your budgets
       clearChildren(budgetTable);
       meRows.forEach((row) => budgetTable.appendChild(createMyBudgetRow(row)));
@@ -228,6 +311,12 @@ function loadBudget() {
       document.getElementById("no-budgets").hidden = budgetTable.rows.length > 0;
 
       populateBudgetTotals(meRows, sharedRows);
+
+      // Items (the activities added from the Budget tab)
+      let items = activities.filter((activity) => activity.isitem);
+      clearChildren(itemsTable);
+      items.forEach((item) => itemsTable.appendChild(createItemRow(item)));
+      document.getElementById("no-items").hidden = items.length > 0;
     })
     .catch((error) => console.log(error));
 }
@@ -305,6 +394,86 @@ function removeBudget(row) {
     .catch((error) => console.log(error));
 }
 
+// Toggles editing for the selected item.
+function toggleItemEditing(item, button) {
+  if (editingItemId === item.activityid) {
+    resetItemForm();
+    return;
+  }
+  resetItemForm();
+  editingItemId = item.activityid;
+  editingItemButton = button;
+  button.textContent = "Stop editing";
+  fillItemForm(item);
+
+  document.getElementById("item-form-title").textContent = `Edit "${item.activityname}"`;
+  document.getElementById("save-item-button").textContent = "Save changes";
+  document.getElementById("cancel-item-edit-button").hidden = false;
+  document.getElementById("item-message").textContent = "";
+  document.getElementById("item-form-title").scrollIntoView({ behavior: "smooth" });
+}
+
+// Items are saved as activities, so this uses the same activity routes as the itinerary
+function saveItem() {
+  let message = document.getElementById("item-message");
+  let item = readItemForm();
+  if (!item.activityName) {
+    message.textContent = "Please enter an item name.";
+    return;
+  }
+  if (item.memberIds.length === 0) {
+    message.textContent = "Pick at least one member the item is for.";
+    return;
+  }
+  message.textContent = "";
+
+  // Select the request based on if your editing (put) or adding a new item (post)
+  let url = `/api/trips/${tripId}/activities`;
+  let method = "POST";
+  if (editingItemId) {
+    url = `/api/trips/${tripId}/activities/${editingItemId}`;
+    method = "PUT";
+  }
+
+  fetch(url, {
+    method: method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(item),
+  })
+    .then((response) => {
+      if (response.ok) {
+        message.textContent = `Saved ${item.activityName}`;
+        // Refresh data with the new/updated item
+        resetItemForm();
+        loadBudget();
+      } else {
+        response
+          .json()
+          .then((body) => (message.textContent = body.error))
+          .catch(() => (message.textContent = "Failed to save item."));
+      }
+    })
+    .catch((error) => console.log(error));
+}
+
+function removeItem(item) {
+  if (!confirm(`Remove "${item.activityname}"?`)) return;
+
+  fetch(`/api/trips/${tripId}/activities/${item.activityid}`, { method: "DELETE" })
+    .then((response) => {
+      if (response.ok) {
+        resetItemForm();
+        loadBudget();
+      } else {
+        response.json().then((body) => console.log("Failed to remove item:", body.error));
+      }
+    })
+    .catch((error) => console.log(error));
+}
+
 setupCategoryDropdown("budget-category", "budget-category-new-field");
 document.getElementById("save-budget-button").addEventListener("click", saveBudget);
 document.getElementById("cancel-budget-edit-button").addEventListener("click", resetBudgetForm);
+setupCategoryDropdown("item-category", "item-category-new-field");
+document.getElementById("save-item-button").addEventListener("click", saveItem);
+document.getElementById("cancel-item-edit-button").addEventListener("click", resetItemForm);

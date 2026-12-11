@@ -50,13 +50,6 @@ function getCalendarDays(days) {
   return calendarDays;
 }
 
-function getCheckedMemberIds() {
-  // Gets a NodeList of all the selected members
-  let checkboxes = document.querySelectorAll("#activity-members input:checked");
-  // [...checkboxes] adds all the values to a real array and map grabs the value (which is the userid)
-  return [...checkboxes].map((checkbox) => checkbox.value);
-}
-
 // Helper to easily get all the fields
 function readActivityForm() {
   return {
@@ -67,7 +60,7 @@ function readActivityForm() {
     startTime: document.getElementById("activity-time").value || null,
     durationMinutes: document.getElementById("activity-duration").value || 30,
     cost: document.getElementById("activity-cost").value || 0,
-    memberIds: getCheckedMemberIds(),
+    memberIds: getCheckedMemberIds("activity-members"),
   };
 }
 
@@ -84,11 +77,7 @@ function fillActivityForm(activity) {
     : "";
   document.getElementById("activity-duration").value = activity.durationminutes;
   document.getElementById("activity-cost").value = activity.cost;
-
-  let memberIds = activity.members.map((member) => String(member.userid));
-  document.querySelectorAll("#activity-members input").forEach((checkbox) => {
-    checkbox.checked = memberIds.includes(checkbox.value);
-  });
+  checkMembers("activity-members", activity.members);
 }
 
 // When a user switches back to adding (after editing), this just resets all the form fields.
@@ -108,9 +97,7 @@ function resetActivityForm() {
   document.getElementById("activity-time").value = "";
   document.getElementById("activity-duration").value = 30;
   document.getElementById("activity-cost").value = 0;
-  document.querySelectorAll("#activity-members input").forEach((checkbox) => {
-    checkbox.checked = true;
-  });
+  checkMembers("activity-members");
 
   document.getElementById("activity-form-title").textContent = "Add an activity";
   document.getElementById("add-activity-button").textContent = "Add activity";
@@ -178,7 +165,9 @@ function createDayElements(title, activities, isTripDay) {
 function loadActivities() {
   fetch(`/api/trips/${tripId}/activities`)
     .then((response) => response.json())
-    .then((activities) => {
+    .then((allActivities) => {
+      // Budget items (train tickets, passes, ...) are shown on the Budget tab instead
+      let activities = allActivities.filter((activity) => !activity.isitem);
       clearChildren(calendar);
       clearChildren(unscheduledList);
 
@@ -230,28 +219,6 @@ function loadActivityLocations() {
         let option = createTextElement("option", location.locationname);
         option.value = location.locationid;
         select.appendChild(option);
-      });
-    })
-    .catch((error) => console.log(error));
-}
-
-// Gets the member options when creating/editing a activity.
-function loadMemberChoices() {
-  fetch(`/api/trips/${tripId}/members`)
-    .then((response) => response.json())
-    .then((members) => {
-      let container = document.getElementById("activity-members");
-      clearChildren(container);
-      members.forEach((member) => {
-        let checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.value = member.userid;
-        checkbox.checked = true;
-
-        let memberName = document.createElement("label");
-        memberName.appendChild(checkbox);
-        memberName.append(" " + member.username);
-        container.appendChild(memberName);
       });
     })
     .catch((error) => console.log(error));
