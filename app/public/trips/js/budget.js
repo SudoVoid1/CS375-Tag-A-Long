@@ -175,7 +175,31 @@ function addSharedValues(row, everyoneRows) {
       budgetTable.appendChild(myRow);
     }
     fillSpending(myRow, budget, row.share);
+    return;
   }
+
+  // trip members table (exludes the current user)
+  let memberRow = findBudgetRow(everyoneBudgetsTable, row.category, row.userid);
+  if (!memberRow) {
+    let member = everyoneRows.find((everyoneRow) => everyoneRow.userid === row.userid);
+    memberRow = createTripMemberBudgetRow({
+      userid: row.userid,
+      username: member.username,
+      isme: false,
+      category: row.category,
+      budget: null,
+    });
+    let theirRows = [...everyoneBudgetsTable.rows].filter(
+      (tableRow) => tableRow.dataset.userid === row.userid,
+    );
+    let lastRow = theirRows[theirRows.length - 1];
+    if (lastRow.dataset.category === "") {
+      lastRow.replaceWith(memberRow);
+    } else {
+      lastRow.after(memberRow);
+    }
+  }
+  fillSpending(memberRow, budget, row.share);
 }
 
 // ---------- Loading Data ----------
