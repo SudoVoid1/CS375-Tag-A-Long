@@ -9,6 +9,7 @@ const DEFAULT_CATEGORIES = [
   "Other",
 ];
 const NEW_CATEGORY = "new";
+const MEMBER_CHECKBOX_IDS = ["activity-members", "item-members"];
 
 // see if categories match insensitively
 function sameCategory(a, b) {
@@ -131,4 +132,43 @@ function getCategoryValue(selectId, newInputId) {
     (option) => option.value !== NEW_CATEGORY && sameCategory(option.value, typed),
   );
   return match ? match.value : typed;
+}
+
+function loadMemberChoices() {
+  fetch(`/api/trips/${tripId}/members`)
+    .then((response) => response.json())
+    .then((members) => {
+      MEMBER_CHECKBOX_IDS.forEach((containerId) => {
+        let container = document.getElementById(containerId);
+        clearChildren(container);
+        members.forEach((member) => {
+          let checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.value = member.userid;
+          checkbox.checked = true;
+
+          let memberName = document.createElement("label");
+          memberName.appendChild(checkbox);
+          memberName.append(" " + member.username);
+          container.appendChild(memberName);
+        });
+      });
+    })
+    .catch((error) => console.log(error));
+}
+
+// The user ids of the checked members in one box
+function getCheckedMemberIds(containerId) {
+  // Gets a NodeList of all the selected members
+  let checkboxes = document.querySelectorAll(`#${containerId} input:checked`);
+  // [...checkboxes] adds all the values to a real array and map grabs the value (which is the userid)
+  return [...checkboxes].map((checkbox) => checkbox.value);
+}
+
+// Checks just the given members ({ userid } objects from the server), or everyone if none are given
+function checkMembers(containerId, members) {
+  let memberIds = members ? members.map((member) => String(member.userid)) : null;
+  document.querySelectorAll(`#${containerId} input`).forEach((checkbox) => {
+    checkbox.checked = memberIds === null || memberIds.includes(checkbox.value);
+  });
 }
