@@ -1,6 +1,15 @@
-// Budget tab: totals, the current user's budget, and everyone's budgets.
-
+// ---------- Initial State/ Default Configs ----------
 const membersTable = document.getElementById("members-table");
+
+// The budget being edited (null when adding a new one), and its Edit button
+let editingBudgetId = null;
+let editingBudgetButton = null;
+
+// ---------- Small helpers ----------
+
+// ---------- Building Table Elements ----------
+
+// ---------- Loading Data ----------
 
 function loadBudget() {
   // Needs the members (budgets), activities (costs) and travel plans (prices)
@@ -44,25 +53,61 @@ function loadBudget() {
     .catch((error) => console.log(error));
 }
 
-function saveBudget() {
-  const budgetField = document.getElementById("my-budget");
-  const message = document.getElementById("budget-message");
-  message.textContent = "";
+// ---------- Actions ----------
 
-  fetch(`/api/trips/${tripId}/budget`, {
-    method: "PUT",
+function saveBudget() {
+  let message = document.getElementById("budget-message");
+  message.textContent = "";
+  let budget = readBudgetForm();
+
+  // Select the request based on if your editing (put) or adding a new budget (post)
+  let url = `/api/trips/${tripId}/budgets`;
+  let method = "POST";
+  if (editingBudgetId) {
+    url = `/api/trips/${tripId}/budgets/${editingBudgetId}`;
+    method = "PUT";
+  }
+
+  fetch(url, {
+    method: method,
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ budget: budgetField.value }),
+    body: JSON.stringify(budget),
   })
     .then((response) => {
       if (response.ok) {
-        message.textContent = "Saved";
+        message.textContent = `Saved your ${budget.category} budget`;
+        // Refresh data with the new/updated budget
+        resetBudgetForm();
         loadBudget();
       } else {
-        response.json().then((body) => (message.textContent = body.error));
+        response
+          .json()
+          .then((body) => (message.textContent = body.error))
+          .catch(() => (message.textContent = "Failed to save budget."));
       }
     })
     .catch((error) => console.log(error));
 }
 
+function removeBudget(row) {
+  if (!confirm(`Remove your ${row.category} budget?`)) return;
+
+  fetch(`/api/trips/${tripId}/budgets?category=${row.category}`, {
+    method: "DELETE",
+  })
+    .then((response) => {
+      if (response.ok) {
+        resetBudgetForm();
+        loadBudget();
+      } else {
+        response
+          .json()
+          .then((body) => console.log("Failed to remove budget category:", body.error));
+      }
+    })
+    .catch((error) => console.log(error));
+}
+
+setupCategoryPicker("budget-category", "budget-category-new-field");
 document.getElementById("save-budget-button").addEventListener("click", saveBudget);
+document.getElementById("cancel-budget-edit-button").addEventListener("click", resetBudgetForm);
