@@ -1,5 +1,7 @@
 // ---------- Initial State/ Default Configs ----------
-const membersTable = document.getElementById("members-table");
+const budgetTable = document.getElementById("budget-table");
+const everyoneBudgetsHead = document.getElementById("everyone-budgets-head");
+const everyoneBudgetsTable = document.getElementById("everyone-budgets-table");
 
 // The budget being edited (null when adding a new one), and its Edit button
 let editingBudgetId = null;
@@ -17,7 +19,7 @@ function readBudgetForm() {
 
 // Fills the budget form with the existing category information
 function fillBudgetForm(row) {
-  document.getElementById("budget-category").value = row.category;
+  selectCategory("budget-category", row.category);
   document.getElementById("budget-category-new").value = "";
   document.getElementById("budget-category-new-field").hidden = true;
   document.getElementById("budget-amount").value = row.budget;
@@ -43,6 +45,32 @@ function resetBudgetForm() {
 
 // ---------- Building Table Elements ----------
 
+function createMyBudgetRow(row) {
+  let tableRow = document.createElement("tr");
+
+  // Add all the budget values
+  tableRow.appendChild(createTextElement("td", row.category));
+  tableRow.appendChild(createTextElement("td", formatMoney(row.budget)));
+  tableRow.appendChild(createTextElement("td", ""));
+  tableRow.appendChild(createTextElement("td", ""));
+
+  // Add edit toggle
+  let editButtonCell = createTextElement("td", "");
+  let isBeingEdited = editingBudgetId === row.budgetid;
+  let editButton = createButton(isBeingEdited ? "Stop editing" : "Edit", () =>
+    toggleBudgetEditing(row, editButton),
+  );
+  if (isBeingEdited) {
+    editingBudgetButton = editButton;
+  }
+  editButtonCell.appendChild(editButton);
+
+  let removeButtonCell = createTextElement("td", "");
+  removeButtonCell.appendChild(createButton("Remove", () => removeBudget(row)));
+  tableRow.appendChild(removeButtonCell);
+  return tableRow;
+}
+
 // ---------- Loading Data ----------
 
 function loadBudget() {
@@ -53,12 +81,38 @@ function loadBudget() {
     fetch(`/api/trips/${tripId}/budget/everyone`).then((response) => response.json()),
   ])
     .then(([meRows, sharedRows, everyoneRows]) => {
-      //
+      // Your budgets
+      clearChildren(budgetTable);
+      meRows.forEach((row) => budgetTable.appendChild(createMyBudgetRow(row)));
+      document.getElementById("no-budgets").hidden = meRows.length > 0;
+
+      // Your total budget card
+      let totalBudget = 0;
+      meRows.forEach((row) => (totalBudget += Number(row.budget)));
+      document.getElementById("total-budget").textContent = formatMoney(totalBudget);
     })
     .catch((error) => console.log(error));
 }
 
 // ---------- Actions ----------
+
+// Toggles editing for the selected category.
+function toggleBudgetEditing(row, button) {
+  if (editingBudgetId === row.budgetid) {
+    resetBudgetForm();
+    return;
+  }
+  resetBudgetForm();
+  editingBudgetId = row.budgetid;
+  editingBudgetButton = button;
+  button.textContent = "Stop editing";
+  fillBudgetForm(row);
+
+  document.getElementById("budget-form-title").textContent = `Edit your ${row.category} budget`;
+  document.getElementById("save-budget-button").textContent = "Save changes";
+  document.getElementById("cancel-budget-edit-button").hidden = false;
+  document.getElementById("budget-message").textContent = "";
+}
 
 function saveBudget() {
   let message = document.getElementById("budget-message");
