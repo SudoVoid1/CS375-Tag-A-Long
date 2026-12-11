@@ -555,7 +555,41 @@ app.get("/api/trips/:tripId/budget/me", (req, res) => {
 
 /* API: Gets the shared amount to do an activity (activity / included trip members).
  */
-app.get("/api/trips/:tripId/budget/shared", (req, res) => {});
+app.get("/api/trips/:tripId/budget/shared", (req, res) => {
+  let tripId = req.params.tripId;
+  console.log(`Getting shared costs for trip ${tripId}`);
+  pool
+    .query(
+      `
+      -- how many members each activity is for
+      WITH memberCounts AS (
+         SELECT activityId, count(*) AS memberCount
+         FROM activityMembers
+         WHERE tripId = $1
+         GROUP BY activityId
+       )
+       SELECT activityMembers.userId,
+              activityMembers.userId = $2 AS isMe,
+              lower(COALESCE(activities.category, 'Uncategorized')) AS category,
+              -- activity cost / # of member's a part the activity
+              round(sum(activities.cost / memberCounts.memberCount), 2) AS share
+       FROM activityMembers
+       JOIN activities ON activities.activityId = activityMembers.activityId
+       JOIN memberCounts ON memberCounts.activityId = activityMembers.activityId
+       WHERE activityMembers.tripId = $1
+       GROUP BY activityMembers.userId, lower(COALESCE(activities.category, 'Uncategorized'))
+       ORDER BY category`,
+      [tripId, req.userId],
+    )
+    .then((result) => {
+      console.log(`Found ${result.rows.length} shared costs for trip ${tripId}:`, result.rows);
+      res.json(result.rows);
+    })
+    .catch((error) => {
+      console.log("The following error occured:", error);
+      res.status(500).send();
+    });
+});
 
 /*
  * API: Gets the individual budget categories (for all the trip members).
