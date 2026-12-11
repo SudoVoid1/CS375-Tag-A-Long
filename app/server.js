@@ -529,6 +529,12 @@ app.get("/api/trips/:tripId/notes", (req, res) => {
     });
 });
 
+app.get("/api/trips/:tripId/budget/me", (req, res) => {});
+
+app.get("/api/trips/:tripId/budget/shared", (req, res) => {});
+
+app.get("/api/trips/:tripId/budgets/everyone", (req, res) => {});
+
 // API: Add a trip
 app.post("/api/trips", (req, res) => {
   let { tripName, startLocationId, endLocationId, startDateTime, endDateTime } = req.body;
