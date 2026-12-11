@@ -806,6 +806,52 @@ app.put("/api/trips/:tripId/activities/:activityId", (req, res) => {
     });
 });
 
+// API: Edit an existing budget category, (only the person who added it can edit)
+app.put("/api/trips/:tripId/budgets/:budgetId", (req, res) => {
+  let tripId = req.params.tripId;
+  let budgetId = req.params.budgetId;
+
+  if (!/^\d+$/.test(budgetId)) {
+    console.log(`Invalid budget id: ${budgetId}`);
+    return res.status(400).json({ error: "Budget id must be a whole number" });
+  }
+
+  let body = req.body || {};
+  let budgetError = getBudgetError(body);
+
+  if (budgetError) {
+    console.log(`Invalid budget: ${budgetError}`);
+    return res.status(400).json({ error: budgetError });
+  }
+
+  let category = body.category.trim();
+  let amount = Number(body.amount);
+
+  console.log(`User ${req.userId} changing budget ${budgetId} to ${category}: ${amount}`);
+  pool
+    .query(
+      `UPDATE categoryBudgets SET category = $4, amount = $5
+       WHERE budgetId = $1 AND tripId = $2 AND userId = $3
+       RETURNING budgetId, category, amount`,
+      [budgetId, tripId, req.userId, category, amount],
+    )
+    .then((result) => getOneRow(result))
+    .then((savedBudget) => {
+      if (!savedBudget) {
+        console.log(
+          `No budget ${budgetId} or ${category} for user ${req.userId} on trip ${tripId}`,
+        );
+        return res.status(404).json({ error: "Budget not found" });
+      }
+      console.log(`Changed budget:`, savedBudget);
+      res.json(savedBudget);
+    })
+    .catch((error) => {
+      console.log("The following error occured:", error);
+      res.status(500).send();
+    });
+});
+
 // API: Remove the current user's budget for a category
 app.delete("/api/trips/:tripId/budgets", (req, res) => {
   let tripId = req.params.tripId;
