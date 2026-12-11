@@ -1,3 +1,7 @@
+DROP TABLE IF EXISTS departureCache CASCADE;
+DROP TABLE IF EXISTS apiUsage CASCADE;
+DROP TABLE IF EXISTS travelPlanMembers CASCADE;
+DROP TABLE IF EXISTS travelPlans CASCADE;
 DROP TABLE IF EXISTS airports CASCADE;
 DROP TABLE IF EXISTS sessions CASCADE;
 DROP TABLE IF EXISTS tripNotes CASCADE;
@@ -13,8 +17,7 @@ CREATE TABLE users (
     passwordHash TEXT NOT NULL,
     createdOn TIMESTAMPTZ NOT NULL DEFAULT now()
 );
--- One row per logged-in browser. The token is the random value stored in the
--- "token" cookie; looking it up tells the server which user is making a request.
+
 CREATE TABLE sessions (
     token TEXT PRIMARY KEY,
     userId BIGINT NOT NULL REFERENCES users(userId) ON DELETE CASCADE,
@@ -86,8 +89,6 @@ CREATE TABLE tripNotes (
     FOREIGN KEY (tripId, userId) REFERENCES tripMembers(tripId, userId) ON DELETE CASCADE
 );
 
--- Larger airports people can pick from on the Travel page.
--- iataCode is the 3 letter code the flight API uses (PHL, JFK, ...).
 CREATE TABLE airports (
     iataCode CHAR(3) PRIMARY KEY,
     airportName VARCHAR(255) NOT NULL,
@@ -103,4 +104,54 @@ CREATE TABLE airports (
     CONSTRAINT validAirportLongitude CHECK (
         longitude BETWEEN -180 AND 180
     )
+);
+
+CREATE TABLE travelPlans (
+    travelPlanId BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    tripId BIGINT NOT NULL,
+    createdByUser BIGINT NOT NULL,
+    mode VARCHAR(20) NOT NULL DEFAULT 'plane',
+    carrier VARCHAR(100) NOT NULL,
+    flightNumber VARCHAR(10) NOT NULL,
+    fromAirport CHAR(3) NOT NULL REFERENCES airports(iataCode),
+    toAirport CHAR(3) NOT NULL REFERENCES airports(iataCode),
+    departsAt TIMESTAMP NOT NULL,
+    arrivesAt TIMESTAMP NOT NULL,
+    durationMinutes INT,
+    totalPrice NUMERIC(10, 2) NOT NULL DEFAULT 0,
+    createdAt TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (travelPlanId, tripId),
+    FOREIGN KEY (tripId, createdByUser) REFERENCES tripMembers(tripId, userId) ON DELETE CASCADE,
+    CONSTRAINT nonNegativeTotalPrice CHECK (totalPrice >= 0),
+    CONSTRAINT positiveFlightDuration CHECK (durationMinutes IS NULL OR durationMinutes > 0)
+);
+
+CREATE TABLE travelPlanMembers (
+    travelPlanId BIGINT NOT NULL,
+    tripId BIGINT NOT NULL,
+    userId BIGINT NOT NULL,
+    PRIMARY KEY (travelPlanId, userId),
+    FOREIGN KEY (travelPlanId, tripId) REFERENCES travelPlans(travelPlanId, tripId) ON DELETE CASCADE,
+    FOREIGN KEY (tripId, userId) REFERENCES tripMembers(tripId, userId) ON DELETE CASCADE
+);
+
+CREATE TABLE departureCache (
+    iataCode CHAR(3) NOT NULL REFERENCES airports(iataCode),
+    flightDate DATE NOT NULL,
+    rows JSONB NOT NULL DEFAULT '[]',
+    nextOffset INT NOT NULL DEFAULT 0,
+    totalRows INT,
+    complete BOOLEAN NOT NULL DEFAULT false,
+    completedAt TIMESTAMPTZ,
+    fetchedAt TIMESTAMPTZ NOT NULL DEFAULT now(),
+    errorStatus INT,
+    errorMessage TEXT,
+    errorAt TIMESTAMPTZ,
+    PRIMARY KEY (iataCode, flightDate)
+);
+
+CREATE TABLE apiUsage (
+    month CHAR(7) PRIMARY KEY,
+    requests INT NOT NULL DEFAULT 0,
+    lastRequestAt TIMESTAMPTZ
 );

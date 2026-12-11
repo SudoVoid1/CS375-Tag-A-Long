@@ -69,3 +69,26 @@
 .suggestions li.empty:hover {
   background: none;
 }
+#sample-note {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--border, #ccc);
+  border-radius: 6px;
+}
+#results-table .also-sold {
+  display: block;
+  color: var(--text-muted, #666);
+  font-size: 0.85rem;
+}
+
+#save-panel {
+  margin-top: 2rem;
+  padding: 0 1rem 1rem;
+  border: 1px solid var(--border, #ccc);
+  border-radius: 6px;
+}
+#save-panel .field {
+  margin-bottom: 1rem;
+}
+#ticket-members label {
+  display: block;
+}

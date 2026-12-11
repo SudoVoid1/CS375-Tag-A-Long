@@ -10,9 +10,6 @@ function appendRemoveButton(member) {
   return cell;
 }
 
-/*
- Each row is populated with username, role, date joined, remove button (if user is creator).
-*/
 function createMemberRow(memberEntry) {
   let row = document.createElement("tr");
   let role = memberEntry.iscreator ? "Creator" : "Member";
@@ -49,7 +46,6 @@ function addMember() {
   })
     .then((response) => {
       if (response.ok) {
-        // Set the input field back to blank and reload the member list.
         usernameField.value = "";
         loadMembers();
       } else {
@@ -73,6 +69,7 @@ function deleteMember(member) {
       if (response.ok) {
         loadMembers();
         loadNotes();
+      loadSavedFlights();
       } else {
         response.json().then((body) => (message.textContent = body.error));
       }

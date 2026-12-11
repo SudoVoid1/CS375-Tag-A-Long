@@ -28,22 +28,26 @@
     </nav>
 
     <main>
-      <!-- Show the travel page by default and hide the others. -->
       <section id="travel">
         <h2>Travel Plans</h2>
         <table>
           <thead>
             <tr>
-              <th>Member</th>
+              <th>Travelers</th>
               <th>Travel by</th>
               <th>Carrier</th>
               <th>Departs</th>
               <th>Arrives</th>
               <th>Price</th>
+              <th></th>
             </tr>
           </thead>
           <tbody id="travel-table"></tbody>
         </table>
+        <p id="no-saved-flights" hidden>
+          No flights saved yet. <a href="/travel/">Search for flights</a> to add one.
+        </p>
+        <p id="saved-flights-message" role="alert"></p>
 
         <h2>How are you getting there?</h2>
         <p id="travel-route"></p>
@@ -179,7 +183,6 @@
           <tbody id="trip-members-table"></tbody>
         </table>
 
-        <!-- Only allow the owner to add/remove users -->
         <div id="add-member-card" hidden>
           <h2>Add a member</h2>
           <div class="form-row">
@@ -194,12 +197,12 @@
       </section>
     </main>
 
-    <!-- trip.js calls everything above it -->
     <script src="/js/navigation.js"></script>
     <script src="/js/accountOptions.js"></script>
     <script src="/trips/js/helpers.js"></script>
     <script src="/trips/js/notes.js"></script>
     <script src="/trips/js/members.js"></script>
+    <script src="/trips/js/savedFlights.js"></script>
     <script src="/trips/js/trip.js"></script>
   </body>
 </html>

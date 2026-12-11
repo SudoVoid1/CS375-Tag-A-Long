@@ -1,8 +1,10 @@
 env.json
 .env
+.env.*
+!.env.example
+!.env.api.example
 node_modules/
-node_modules/*
 .DS_Store
 .vscode/
 .idea/
-*.swp.
+*.swp

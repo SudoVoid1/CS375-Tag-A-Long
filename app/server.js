@@ -33,6 +33,12 @@ app.use("/js", express.static("public/globalComponents/js"));
 const { requireLogin, checkTripId, checkUserId, requireMember, requireCreator } =
   require("./middleware")(pool);
 
+const { useSampleData, getFlightSearchError, loadDepartures, buildFlightList } =
+  require("./flights");
+const { parseFlightsToSave, airportsExist, getAirportLocationId, saveFlights } =
+  require("./travelPlans");
+const { getLiveDepartures } = require("./liveFlights");
+
 /*
  * pool.query returns a object with potentially multiple rows (even if querying one thing),
  * thus, this helper just validates that the query returns only 1 entry.
@@ -342,6 +348,303 @@ app.get("/api/airports", (req, res) => {
       console.log("The following error occured:", error);
       res.status(500).send();
     });
+});
+
+// API: Search airports for the Travel page autocomplete.
+// Matches the start of the code, city or country, or any part of the airport name.
+app.get("/api/airports", (req, res) => {
+  let q = req.query.q;
+
+  // q must be a plain string (?q=a&q=b would make it an array)
+  if (typeof q !== "string") {
+    return res.status(400).json({ error: "Please give a search term" });
+  }
+  q = q.trim();
+  if (q.length > 50) {
+    return res.status(400).json({ error: "Search term is too long" });
+  }
+  // Nothing typed yet, so nothing to suggest
+  if (q === "") {
+    return res.json([]);
+  }
+
+  // Escape % and _ so they are searched for literally instead of acting as wildcards
+  let term = q.replace(/[\\%_]/g, "\\$&");
+
+  console.log(`Searching airports for "${q}"`);
+  pool
+    .query(
+      `SELECT iataCode, airportName, city, region, country, latitude, longitude, timezone
+       FROM airports
+       WHERE iataCode ILIKE $1 || '%'
+          OR city ILIKE $1 || '%'
+          OR country ILIKE $1 || '%'
+          OR airportName ILIKE '%' || $1 || '%'
+       ORDER BY (iataCode ILIKE $1) DESC,
+                (iataCode ILIKE $1 || '%') DESC,
+                (city ILIKE $1 || '%') DESC,
+                city, airportName
+       LIMIT 8`,
+      [term],
+    )
+    .then((result) => {
+      console.log(`Found ${result.rows.length} airports for "${q}"`);
+      res.json(result.rows);
+    })
+    .catch((error) => {
+      console.log("The following error occured:", error);
+      res.status(500).send();
+    });
+});
+
+// API: Search flights from one airport to another on a date.
+app.get("/api/flights", async (req, res) => {
+  let searchError = getFlightSearchError(req.query);
+  if (searchError) {
+    console.log(`Invalid flight search: ${searchError}`);
+    return res.status(400).json({ error: searchError });
+  }
+  let from = req.query.from.toUpperCase();
+  let to = req.query.to.toUpperCase();
+  let date = req.query.date;
+  console.log(`Searching flights from ${from} to ${to} on ${date}`);
+
+  // Both airports must be in our airports table (this also gives us their timezones)
+  let airports;
+  try {
+    let result = await pool.query(
+      `SELECT iataCode, timezone FROM airports WHERE iataCode IN ($1, $2)`,
+      [from, to],
+    );
+    airports = result.rows;
+  } catch (error) {
+    console.log("The following error occured:", error);
+    return res.status(500).json({ error: "Something went wrong" });
+  }
+  let fromAirport = airports.find((airport) => airport.iatacode === from);
+  let toAirport = airports.find((airport) => airport.iatacode === to);
+  if (!fromAirport || !toAirport) {
+    console.log(`Unknown airport in ${from} to ${to}`);
+    return res.status(404).json({ error: "We don't have that airport yet" });
+  }
+
+  try {
+    let rows;
+    if (useSampleData()) {
+      rows = await loadDepartures(from, date);
+    } else {
+      let live = await getLiveDepartures(pool, from, date);
+      if (live.loading) {
+        // Still being fetched in the background, the page asks again in a few seconds
+        return res.status(202).json({ loading: true, ...live.loading });
+      }
+      rows = live.rows;
+    }
+    let flights = buildFlightList(rows, to, fromAirport.timezone, toAirport.timezone);
+    console.log(`Found ${flights.length} flights from ${from} to ${to}`);
+    res.json({ sample: useSampleData(), flights });
+  } catch (error) {
+    console.log("The following error occured:", error);
+    // Errors we made on purpose carry a status and a message that is safe to show
+    if (error.status) {
+      return res.status(error.status).json({ error: error.message });
+    }
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
+// API: Get the flights saved to a trip (one row per ticket, with who it covers).
+app.get("/api/trips/:tripId/travel", (req, res) => {
+  let tripId = req.params.tripId;
+  console.log(`Getting saved flights for trip ${tripId}`);
+  pool
+    .query(
+      // canDelete is true for whoever saved the flight and for the trip's creator
+      `SELECT p.travelPlanId, p.mode, p.carrier, p.flightNumber, p.fromAirport, p.toAirport,
+              to_char(p.departsAt, 'YYYY-MM-DD HH24:MI:SS') AS departs,
+              to_char(p.arrivesAt, 'YYYY-MM-DD HH24:MI:SS') AS arrives,
+              p.durationMinutes, p.totalPrice AS price,
+              (p.createdByUser = $2 OR t.createdByUser = $2) AS canDelete,
+              json_agg(json_build_object('userid', u.userId, 'username', u.username)
+                       ORDER BY u.username) AS members
+       FROM travelPlans p
+       JOIN trips t ON t.tripId = p.tripId
+       JOIN travelPlanMembers m ON m.travelPlanId = p.travelPlanId
+       JOIN users u ON u.userId = m.userId
+       WHERE p.tripId = $1
+       GROUP BY p.travelPlanId, t.tripId
+       ORDER BY p.departsAt, p.travelPlanId`,
+      [tripId, req.userId],
+    )
+    .then((result) => {
+      console.log(`Found ${result.rows.length} saved flights for trip ${tripId}`);
+      res.json(result.rows);
+    })
+    .catch((error) => {
+      console.log("The following error occured:", error);
+      res.status(500).send();
+    });
+});
+
+// API: Save a flight (and its return flight, if it has one) to a trip the user is already in,
+// for one or more of its members.
+app.post("/api/trips/:tripId/travel", async (req, res) => {
+  let tripId = req.params.tripId;
+  let parsed = parseFlightsToSave(req.body);
+  if (parsed.error) {
+    console.log(`Invalid flight to save: ${parsed.error}`);
+    return res.status(400).json({ error: parsed.error });
+  }
+  let flights = parsed.flights;
+  // If the page didn't say who the ticket is for, it is just for the person saving it
+  let memberIds = parsed.memberIds || [req.userId];
+  console.log(`User ${req.userId} saving ${flights.length} flight(s) to trip ${tripId}`);
+
+  let client;
+  try {
+    // Everyone on the ticket has to be a member of this trip
+    let members = await pool.query(
+      `SELECT userId FROM tripMembers WHERE tripId = $1 AND userId = ANY($2::bigint[])`,
+      [tripId, memberIds],
+    );
+    if (members.rows.length !== memberIds.length) {
+      console.log(`Some of ${memberIds} are not members of trip ${tripId}`);
+      return res.status(400).json({ error: "Everyone on a ticket has to be a member of the trip" });
+    }
+    // (a return flight uses the same two airports, so checking the first flight is enough)
+    if (!(await airportsExist(pool, flights[0].from, flights[0].to))) {
+      return res.status(404).json({ error: "We don't have that airport yet" });
+    }
+
+    // A transaction so a round trip saves both of its flights, or neither
+    client = await pool.connect();
+    await client.query("BEGIN");
+    let ids = await saveFlights(client, tripId, req.userId, flights, memberIds);
+    await client.query("COMMIT");
+    console.log(`Saved ${ids.length} flight(s) to trip ${tripId} as ${ids}`);
+    res.status(201).json({ travelplanid: ids[0], returnplanid: ids[1] });
+  } catch (error) {
+    console.log("The following error occured:", error);
+    if (client) {
+      await client.query("ROLLBACK").catch(() => {});
+    }
+    res.status(500).json({ error: "Something went wrong" });
+  } finally {
+    if (client) {
+      client.release();
+    }
+  }
+});
+
+// API: Remove a saved flight. Only whoever saved it, or the trip's creator, can do that.
+app.delete("/api/trips/:tripId/travel/:travelPlanId", (req, res) => {
+  let tripId = req.params.tripId;
+  let travelPlanId = req.params.travelPlanId;
+
+  // travelPlanId must be only digits, same check as checkTripId
+  if (!/^\d+$/.test(travelPlanId)) {
+    console.log(`Invalid travel plan id: ${travelPlanId}`);
+    return res.status(400).json({ error: "Travel plan id must be a whole number" });
+  }
+
+  console.log(`User ${req.userId} removing saved flight ${travelPlanId} from trip ${tripId}`);
+  pool
+    .query(
+      `SELECT p.createdByUser, t.createdByUser AS tripCreator
+       FROM travelPlans p
+       JOIN trips t ON t.tripId = p.tripId
+       WHERE p.travelPlanId = $1 AND p.tripId = $2`,
+      [travelPlanId, tripId],
+    )
+    .then((result) => getOneRow(result))
+    .then((plan) => {
+      if (!plan) {
+        console.log(`No saved flight ${travelPlanId} in trip ${tripId}`);
+        return res.status(404).json({ error: "Flight not found" });
+      }
+      // Postgres sends BIGINT ids back as strings, so compare as numbers
+      if (Number(plan.createdbyuser) !== req.userId && Number(plan.tripcreator) !== req.userId) {
+        console.log(`User ${req.userId} tried to remove someone else's flight ${travelPlanId}`);
+        return res
+          .status(403)
+          .json({ error: "Only the person who saved a flight or the trip creator can remove it" });
+      }
+      return pool.query(`DELETE FROM travelPlans WHERE travelPlanId = $1`, [travelPlanId]).then(() => {
+        console.log(`Removed saved flight ${travelPlanId}`);
+        res.status(204).send();
+      });
+    })
+    .catch((error) => {
+      console.log("The following error occured:", error);
+      res.status(500).send();
+    });
+});
+
+// API: Create a brand new trip from a chosen flight (and its return flight, if it has one),
+// with the flights saved to it.
+// (Not under /api/trips/ because the checks on that path need an existing trip id.)
+app.post("/api/flight-trips", async (req, res) => {
+  let parsed = parseFlightsToSave(req.body);
+  if (parsed.error) {
+    console.log(`Invalid flight to save: ${parsed.error}`);
+    return res.status(400).json({ error: parsed.error });
+  }
+  let flights = parsed.flights;
+
+  let tripName = req.body.tripName;
+  if (typeof tripName !== "string" || tripName.trim() === "" || tripName.length > 255) {
+    return res.status(400).json({ error: "Please give the trip a name (up to 255 characters)" });
+  }
+  tripName = tripName.trim();
+  console.log(`User ${req.userId} creating trip ${tripName} from flight ${flights[0].flightNumber}`);
+
+  // The trip starts when the first flight leaves and ends when the return flight lands
+  let startsAt = flights[0].departsAt;
+  let endsAt = flights.length > 1 ? flights[1].arrivesAt : null;
+  if (endsAt !== null && endsAt < startsAt) {
+    endsAt = null; // (an end before the start isn't allowed, so leave it empty)
+  }
+
+  // A transaction so the trip, its member and the flights are all saved, or none of them are
+  let client;
+  try {
+    client = await pool.connect();
+    await client.query("BEGIN");
+
+    let startLocationId = await getAirportLocationId(client, flights[0].from);
+    let endLocationId = await getAirportLocationId(client, flights[0].to);
+    if (!startLocationId || !endLocationId) {
+      await client.query("ROLLBACK");
+      return res.status(404).json({ error: "We don't have that airport yet" });
+    }
+
+    let tripResult = await client.query(
+      `INSERT INTO trips (tripName, startLocationId, endLocationId, startDateTime, endDateTime, createdByUser)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       RETURNING tripId`,
+      [tripName, startLocationId, endLocationId, startsAt, endsAt, req.userId],
+    );
+    let newTripId = tripResult.rows[0].tripid;
+    await client.query(`INSERT INTO tripMembers (tripId, userId) VALUES ($1, $2)`, [
+      newTripId,
+      req.userId,
+    ]);
+    await saveFlights(client, newTripId, req.userId, flights, [req.userId]);
+
+    await client.query("COMMIT");
+    console.log(`Created trip ${newTripId} from flight ${flights[0].flightNumber}`);
+    res.status(201).json({ tripid: newTripId });
+  } catch (error) {
+    console.log("The following error occured:", error);
+    if (client) {
+      await client.query("ROLLBACK").catch(() => {});
+    }
+    res.status(500).json({ error: "Something went wrong" });
+  } finally {
+    if (client) {
+      client.release();
+    }
+  }
 });
 
 // API: Gets a specific trip's activities

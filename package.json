@@ -5,6 +5,7 @@
     "db:schema": "psql -U postgres -d Tag-A-Long -f schema.sql",
     "db:seed": "psql -U postgres -d Tag-A-Long -f seed.sql",
     "setup": "npm run db:create && npm run db:schema && npm run db:seed",
+    "warm": "cd app && node warmCache.js",
     "dev": "nodemon server.js"
   },
   "dependencies": {
