@@ -581,7 +581,7 @@ app.get("/api/trips/:tripId/budget/shared", (req, res) => {
        JOIN memberCounts ON memberCounts.activityId = activityMembers.activityId
        WHERE activityMembers.tripId = $1
        GROUP BY activityMembers.userId, lower(COALESCE(activities.category, 'Uncategorized'))
-       ORDER BY category`,
+       ORDER BY activityMembers.userId, category`,
       [tripId, req.userId],
     )
     .then((result) => {
@@ -611,7 +611,7 @@ app.get("/api/trips/:tripId/budget/everyone", (req, res) => {
        JOIN users ON users.userId = tripMembers.userId
        LEFT JOIN categoryBudgets ON categoryBudgets.tripId = tripMembers.tripId AND categoryBudgets.userId = tripMembers.userId
        WHERE tripMembers.tripId = $1
-       ORDER BY tripMembers.joinedOn, categoryBudgets.category`,
+      ORDER BY tripMembers.joinedOn, users.userId, categoryBudgets.category`,
       [tripId, req.userId],
     )
     .then((result) => {
