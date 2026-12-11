@@ -529,11 +529,63 @@ app.get("/api/trips/:tripId/notes", (req, res) => {
     });
 });
 
-app.get("/api/trips/:tripId/budget/me", (req, res) => {});
+/* API: Gets the individual budget categories (for the current user).
+ * {budgetId, category, budget}
+ */
+app.get("/api/trips/:tripId/budget/me", (req, res) => {
+  let tripId = req.params.tripId;
+  console.log(`Getting budgets for user ${req.userId} on trip ${tripId}`);
+  pool
+    .query(
+      `SELECT budgetId, category, amount AS budget
+       FROM categoryBudgets
+       WHERE tripId = $1 AND userId = $2
+       ORDER BY category`,
+      [tripId, req.userId],
+    )
+    .then((result) => {
+      console.log(`Found ${result.rows.length} budgets for user ${req.userId}:`, result.rows);
+      res.json(result.rows);
+    })
+    .catch((error) => {
+      console.log("The following error occured:", error);
+      res.status(500).send();
+    });
+});
 
+/* API: Gets the shared amount to do an activity (activity / included trip members).
+ */
 app.get("/api/trips/:tripId/budget/shared", (req, res) => {});
 
-app.get("/api/trips/:tripId/budgets/everyone", (req, res) => {});
+/*
+ * API: Gets the individual budget categories (for all the trip members).
+ *   { userid, username, isme, budgetid, category, budget }
+ */
+app.get("/api/trips/:tripId/budget/everyone", (req, res) => {
+  let tripId = req.params.tripId;
+  console.log(`Getting everyone's budgets on trip ${tripId}`);
+  pool
+    .query(
+      // Keeps members with no set budgets as null entries
+      `SELECT users.userId, users.username, users.userId = $2 AS isMe,
+              categoryBudgets.budgetId, categoryBudgets.category,
+              categoryBudgets.amount AS budget
+       FROM tripMembers
+       JOIN users ON users.userId = tripMembers.userId
+       LEFT JOIN categoryBudgets ON categoryBudgets.tripId = tripMembers.tripId AND categoryBudgets.userId = tripMembers.userId
+       WHERE tripMembers.tripId = $1
+       ORDER BY tripMembers.joinedOn, categoryBudgets.category`,
+      [tripId, req.userId],
+    )
+    .then((result) => {
+      console.log(`Found ${result.rows.length} budget rows for trip ${tripId}:`, result.rows);
+      res.json(result.rows);
+    })
+    .catch((error) => {
+      console.log("The following error occured:", error);
+      res.status(500).send();
+    });
+});
 
 // API: Add a trip
 app.post("/api/trips", (req, res) => {
