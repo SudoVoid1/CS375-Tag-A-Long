@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tag-A-Long-Profile</title>
-    <!-- Load order from global.css: water, global, page-specific, accountOptions, navigation -->
     <link rel="stylesheet" href="/css/water.css" />
     <link rel="stylesheet" href="/css/global.css" />
     <link rel="stylesheet" href="/userProfile/css/profile.css" />
@@ -14,7 +13,6 @@
   <body>
     <header class="site-header">
       <nav id="site-nav"></nav>
-      <!-- No data-login-optional: logged-out visitors get sent to /login -->
       <div id="account-options"></div>
     </header>
 
@@ -31,7 +29,6 @@
         <div>
           <h2 id="profile-username"></h2>
           <p class="small" id="profile-member-since"></p>
-          <!-- The file picker is hidden (water.css overrides the hidden attribute); the button opens it -->
           <input id="avatar-input" type="file" accept="image/*" style="display: none" />
           <button id="change-avatar-button" type="button">Change picture</button>
           <p class="small" id="avatar-message"></p>

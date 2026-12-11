@@ -1,14 +1,3 @@
-/*
- * Fills in the profile page with the logged in user's info.
- * accountOptions.js already redirects logged-out visitors to /login,
- * so this script only has to show the data.
- *
- * Also lists the user's trips from /api/trips (same data as the My Trips page).
- *
- * Expects /api/userInfo to return at least { username }.
- * email and createdAt are optional; they are skipped if missing.
- */
-
 function setText(id, text) {
   let element = document.getElementById(id);
   if (element && text) {
@@ -96,7 +85,6 @@ function showSavedAvatar(userId) {
   }
 }
 
-// Crops the picture to a square and shrinks it so it is small enough to save.
 function shrinkImage(image) {
   let canvas = document.createElement("canvas");
   canvas.width = AVATAR_SIZE;
@@ -123,7 +111,6 @@ function changeAvatar(event) {
   reader.onload = () => {
     let image = new Image();
     image.onload = () => {
-      // Show the new picture right away, then try to remember it.
       let picture = shrinkImage(image);
       avatarImage().src = picture;
       try {
@@ -140,7 +127,6 @@ function changeAvatar(event) {
   reader.onerror = () => setAvatarMessage("That file could not be read.");
   reader.readAsDataURL(file);
 
-  // Lets the user pick the same file again later.
   input.value = "";
 }
 
