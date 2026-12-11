@@ -710,6 +710,37 @@ app.post("/api/trips/:tripId/activities", (req, res) => {
     });
 });
 
+// API: Add a budget category
+app.post("/api/trips/:tripId/budgets", (req, res) => {
+  let tripId = req.params.tripId;
+  let body = req.body || {};
+  let budgetError = getBudgetError(body);
+  if (budgetError) {
+    console.log(`Invalid budget: ${budgetError}`);
+    return res.status(400).json({ error: budgetError });
+  }
+  let category = body.category.trim();
+  let amount = Number(body.amount);
+
+  console.log(`Adding ${category} budget of ${amount} for user ${req.userId} on trip ${tripId}`);
+  pool
+    .query(
+      `INSERT INTO categoryBudgets (tripId, userId, category, amount)
+       VALUES ($1, $2, $3, $4)
+       RETURNING budgetId, category, amount`,
+      [tripId, req.userId, category, amount],
+    )
+    .then((result) => getOneRow(result))
+    .then((savedBudget) => {
+      console.log(`Added budget:`, savedBudget);
+      res.status(201).json(savedBudget);
+    })
+    .catch((error) => {
+      console.log("The following error occured:", error);
+      res.status(500).send();
+    });
+});
+
 // API: Edit an existing activity, (only the person who added it can edit)
 app.put("/api/trips/:tripId/activities/:activityId", (req, res) => {
   // activityId was checked, and the user confirmed as the activity's creator, by the middleware
@@ -768,6 +799,39 @@ app.put("/api/trips/:tripId/activities/:activityId", (req, res) => {
           console.log(`Updated activity ${activityId}`);
           res.json({ activityId });
         });
+    })
+    .catch((error) => {
+      console.log("The following error occured:", error);
+      res.status(500).send();
+    });
+});
+
+// API: Remove the current user's budget for a category
+app.delete("/api/trips/:tripId/budgets", (req, res) => {
+  let tripId = req.params.tripId;
+  let category = req.query.category;
+
+  if (typeof category !== "string" || category.trim() === "") {
+    console.log(`Invalid category to remove: ${category}`);
+    return res.status(400).json({ error: "Category is required" });
+  }
+
+  console.log(`Removing ${category} budget for user ${req.userId} on trip ${tripId}`);
+  pool
+    .query(
+      `DELETE FROM categoryBudgets
+       WHERE tripId = $1 AND userId = $2 AND lower(category) = lower($3)
+       RETURNING category`,
+      [tripId, req.userId, category.trim()],
+    )
+    .then((result) => getOneRow(result))
+    .then((removedBudget) => {
+      if (!removedBudget) {
+        console.log(`No ${category} budget to remove`);
+        return res.status(404).json({ error: "You don't have a budget for that category" });
+      }
+      console.log(`Removed ${category} budget`);
+      res.status(204).send();
     })
     .catch((error) => {
       console.log("The following error occured:", error);

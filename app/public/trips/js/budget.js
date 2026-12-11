@@ -7,6 +7,14 @@ let editingBudgetButton = null;
 
 // ---------- Small helpers ----------
 
+// Reads the budget form into the object the server expects
+function readBudgetForm() {
+  return {
+    category: getCategoryValue("budget-category", "budget-category-new"),
+    amount: document.getElementById("budget-amount").value,
+  };
+}
+
 // Fills the budget form with the existing category information
 function fillBudgetForm(row) {
   document.getElementById("budget-category").value = row.category;
@@ -134,6 +142,6 @@ function removeBudget(row) {
     .catch((error) => console.log(error));
 }
 
-setupCategoryPicker("budget-category", "budget-category-new-field");
+setupCategoryDropdown("budget-category", "budget-category-new-field");
 document.getElementById("save-budget-button").addEventListener("click", saveBudget);
 document.getElementById("cancel-budget-edit-button").addEventListener("click", resetBudgetForm);
