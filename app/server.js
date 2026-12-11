@@ -2,9 +2,7 @@ require("dotenv").config({ path: __dirname + "/../.env" });
 const pg = require("pg");
 const express = require("express");
 const app = express();
-console.log(process.env);
 const PORT = process.env.web_port || 3000;
-console.log(process.env.web_port, PORT);
 
 const Pool = pg.Pool;
 const pool = new Pool(process.env);
@@ -867,24 +865,45 @@ app.get("/api/trips/:tripId/budget/shared", (req, res) => {
   pool
     .query(
       `
-      -- how many members each activity is for
       WITH memberCounts AS (
          SELECT activityId, count(*) AS memberCount
          FROM activityMembers
          WHERE tripId = $1
          GROUP BY activityId
+       ),
+       travelCounts AS (
+         SELECT travelPlanMembers.travelPlanId, count(*) AS memberCount
+         FROM travelPlanMembers
+         JOIN travelPlans ON travelPlans.travelPlanId = travelPlanMembers.travelPlanId
+         WHERE travelPlans.tripId = $1
+         GROUP BY travelPlanMembers.travelPlanId
+       ),
+       AS (
+         SELECT activityMembers.userId,
+                lower(COALESCE(activities.category, 'Uncategorized')) AS category,
+                activities.cost / memberCounts.memberCount AS share
+         FROM activityMembers
+         JOIN activities ON activities.activityId = activityMembers.activityId
+         JOIN memberCounts ON memberCounts.activityId = activityMembers.activityId
+         WHERE activityMembers.tripId = $1
+
+         UNION ALL
+
+         SELECT travelPlanMembers.userId,
+                'travel' AS category,
+                COALESCE(travelPlans.totalPrice, 0) / travelCounts.memberCount AS share
+         FROM travelPlanMembers
+         JOIN travelPlans ON travelPlans.travelPlanId = travelPlanMembers.travelPlanId
+         JOIN travelCounts ON travelCounts.travelPlanId = travelPlanMembers.travelPlanId
+         WHERE travelPlans.tripId = $1
        )
-       SELECT activityMembers.userId,
-              activityMembers.userId = $2 AS isMe,
-              lower(COALESCE(activities.category, 'Uncategorized')) AS category,
-              -- activity cost / # of member's a part the activity
-              round(sum(activities.cost / memberCounts.memberCount), 2) AS share
-       FROM activityMembers
-       JOIN activities ON activities.activityId = activityMembers.activityId
-       JOIN memberCounts ON memberCounts.activityId = activityMembers.activityId
-       WHERE activityMembers.tripId = $1
-       GROUP BY activityMembers.userId, lower(COALESCE(activities.category, 'Uncategorized'))
-       ORDER BY activityMembers.userId, category`,
+       SELECT userId,
+              userId = $2 AS isMe,
+              category,
+              round(sum(share), 2) AS share
+       FROM shares
+       GROUP BY userId, category
+       ORDER BY userId, category`,
       [tripId, req.userId],
     )
     .then((result) => {
