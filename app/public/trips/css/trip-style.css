@@ -21,3 +21,133 @@
 .form-row .field label {
   display: block;
 }
+
+/* Calendar grid */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(130px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+
+/* Calendar headings */
+.calendar-weekday {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+/* Calendar outside range */
+.calendar-outside {
+  opacity: 0.4;
+  min-height: 3rem;
+}
+/* Calendar with no date */
+.calendar-unscheduled {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.calendar-day {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem;
+  min-height: 7rem;
+}
+.calendar-day h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.calendar-activity {
+  background: var(--background);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.4rem;
+}
+.calendar-time,
+.calendar-details,
+.calendar-empty {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.calendar-name {
+  font-weight: 600;
+  margin: 0.1rem 0;
+}
+.calendar-empty {
+  margin: 0;
+}
+
+.calendar-delete {
+  display: inline-block;
+  margin: 0.4rem 0.4rem 0 0;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+  color: #e5484d;
+
+}
+
+.calendar-edit {
+  display: inline-block;
+  margin: 0.4rem 0.4rem 0 0;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.checkbox-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+.checkbox-row label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* ---------- Budget ---------- */
+
+/* Budget stats */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.stat-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  background: var(--background-alt);
+}
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-top: 0.2rem;
+}
+
+/* Negative remaining value. */
+.over-budget {
+  color: #e5484d;
+  font-weight: 600;
+}
+
+/* Edit and Remove in your budget table: the same size, with Remove in red */
+.budget-edit,
+.budget-remove {
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.9rem;
+}
+.budget-remove {
+  color: #e5484d;
+}
+

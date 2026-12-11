@@ -101,5 +101,54 @@ module.exports = (pool) => {
       });
   }
 
-  return { requireLogin, checkTripId, checkUserId, requireMember, requireCreator };
+  // activityId in the URL must be only digits, same as checkTripId.
+  function checkActivityId(req, res, next) {
+    let activityId = req.params.activityId;
+    if (/^\d+$/.test(activityId)) {
+      next();
+    } else {
+      console.log(`Invalid activity id: ${activityId}`);
+      return res.status(400).json({ error: "Activity id must be a whole number" });
+    }
+  }
+
+  // Only the person who added an activity can edit or delete it.
+  // 404 if the activity isn't on this trip, 403 if someone else added it.
+  function requireActivityCreator(req, res, next) {
+    let tripId = req.params.tripId;
+    let activityId = req.params.activityId;
+    pool
+      .query(
+        `SELECT createdByUser FROM activities
+        WHERE activityId = $1 AND tripId = $2`,
+        [activityId, tripId],
+      )
+      .then((result) => {
+        if (result.rows.length === 0) {
+          console.log(`No activity ${activityId} in trip ${tripId}`);
+          return res.status(404).json({ error: "Activity not found" });
+        }
+        // Postgres sends BIGINT ids back as strings, so compare as numbers
+        if (Number(result.rows[0].createdbyuser) !== req.userId) {
+          console.log(`User ${req.userId} tried to change someone else's activity ${activityId}`);
+          return res.status(403).json({ error: "You can only change activities you added" });
+        }
+        // next() tells express to continue to the route.
+        next();
+      })
+      .catch((error) => {
+        console.log("The following error occured:", error);
+        res.status(500).send();
+      });
+  }
+
+  return {
+    requireLogin,
+    checkTripId,
+    checkUserId,
+    requireMember,
+    requireCreator,
+    checkActivityId,
+    requireActivityCreator,
+  };
 };

@@ -1,68 +1,286 @@
-// Budget tab: totals, the current user's budget, and everyone's budgets.
+// ---------- Initial State/ Default Configs ----------
+const budgetTable = document.getElementById("budget-table");
+const everyoneBudgetsTable = document.getElementById("everyone-budgets-table");
 
-const membersTable = document.getElementById("members-table");
+// The budget being edited (null when adding a new one), and its Edit button
+let editingBudgetId = null;
+let editingBudgetButton = null;
+
+// ---------- Small helpers ----------
+
+// Reads the budget form into the object the server expects
+function readBudgetForm() {
+  return {
+    category: getCategoryValue("budget-category", "budget-category-new"),
+    amount: document.getElementById("budget-amount").value,
+  };
+}
+
+// Fills the budget form with the existing category information
+function fillBudgetForm(row) {
+  selectCategory("budget-category", row.category);
+  document.getElementById("budget-category-new").value = "";
+  document.getElementById("budget-category-new-field").hidden = true;
+  document.getElementById("budget-amount").value = row.budget;
+}
+
+// A member's budget for a category from /budget/everyone (or null if they don't have one)
+function memberBudgetForCategory(everyoneRows, userid, category) {
+  let row = everyoneRows.find(
+    (row) => row.userid === userid && row.category && sameCategory(row.category, category),
+  );
+  return row ? row.budget : null;
+}
+
+// Based on the infomation from activities fill in the amount your spending and the remaining budget after
+function fillSpending(tableRow, budget, share) {
+  tableRow.querySelector(".budget-currently-spending").textContent = formatMoney(share);
+  let remainingCell = tableRow.querySelector(".budget-remaining");
+  if (budget === null) {
+    return;
+  }
+  let remaining = Number(budget) - Number(share);
+  if (remaining >= 0) {
+    remainingCell.textContent = formatMoney(remaining);
+    remainingCell.className = "budget-remaining";
+  } else {
+    remainingCell.textContent = `${formatMoney(-remaining)} over`;
+    remainingCell.className = "budget-remaining over-budget";
+  }
+}
+
+// Finds the row in a table for a given category (and member if searching everyone table).
+function findBudgetRow(table, category, userid) {
+  return [...table.rows].find(
+    (tableRow) =>
+      sameCategory(tableRow.dataset.category, category) &&
+      (userid === undefined || tableRow.dataset.userid === userid),
+  );
+}
+
+// Resets to "Add Budget" when not editing
+function resetBudgetForm() {
+  editingBudgetId = null;
+  if (editingBudgetButton) {
+    editingBudgetButton.textContent = "Edit";
+    editingBudgetButton = null;
+  }
+
+  document.getElementById("budget-category").selectedIndex = 0;
+  document.getElementById("budget-category-new").value = "";
+  document.getElementById("budget-category-new-field").hidden = true;
+  document.getElementById("budget-amount").value = "";
+
+  document.getElementById("budget-form-title").textContent = "Add a budget";
+  document.getElementById("save-budget-button").textContent = "Add budget";
+  document.getElementById("cancel-budget-edit-button").hidden = true;
+}
+
+function populateBudgetTotals(meRows, sharedRows) {
+  let totalBudget = 0;
+  meRows.forEach((row) => (totalBudget += Number(row.budget)));
+  let totalShare = 0;
+  sharedRows.forEach((row) => {
+    if (row.isme) totalShare += Number(row.share);
+  });
+  document.getElementById("total-budget").textContent = formatMoney(totalBudget);
+  document.getElementById("total-share").textContent = formatMoney(totalShare);
+  let remainingCard = document.getElementById("remaining");
+  let remaining = totalBudget - totalShare;
+  remainingCard.textContent =
+    remaining >= 0 ? formatMoney(remaining) : `${formatMoney(-remaining)} over`;
+  remainingCard.className = remaining >= 0 ? "" : "over-budget";
+}
+
+// ---------- Building Table Elements ----------
+
+function createMyBudgetRow(row) {
+  let tableRow = document.createElement("tr");
+  tableRow.dataset.category = row.category;
+
+  // Add all the budget values to the row
+  let hasBudget = row.budget !== null;
+  tableRow.appendChild(createTextElement("td", row.category));
+  tableRow.appendChild(createTextElement("td", hasBudget ? formatMoney(row.budget) : "No budget"));
+  tableRow.appendChild(createTextElement("td", formatMoney(0), "budget-currently-spending"));
+  tableRow.appendChild(
+    createTextElement("td", hasBudget ? formatMoney(row.budget) : "", "budget-remaining"),
+  );
+
+  if (!hasBudget) {
+    tableRow.appendChild(createTextElement("td", ""));
+    tableRow.appendChild(createTextElement("td", ""));
+    return tableRow;
+  }
+
+  // Add edit toggle
+  let editButtonCell = createTextElement("td", "");
+  let isBeingEdited = editingBudgetId === row.budgetid;
+  let editButton = createButton(
+    isBeingEdited ? "Stop editing" : "Edit",
+    () => toggleBudgetEditing(row, editButton),
+    "budget-edit",
+  );
+  if (isBeingEdited) {
+    editingBudgetButton = editButton;
+  }
+  editButtonCell.appendChild(editButton);
+  tableRow.appendChild(editButtonCell);
+
+  let removeButtonCell = createTextElement("td", "");
+  removeButtonCell.appendChild(createButton("Remove", () => removeBudget(row), "budget-remove"));
+  tableRow.appendChild(removeButtonCell);
+  return tableRow;
+}
+
+function createTripMemberBudgetRow(row) {
+  let tableRow = document.createElement("tr");
+  tableRow.dataset.userid = row.userid;
+  tableRow.dataset.category = row.category || "";
+
+  let name = row.isme ? `${row.username} (you)` : row.username;
+  tableRow.appendChild(createTextElement("td", name));
+
+  if (!row.category) {
+    tableRow.appendChild(createTextElement("td", "No budgets yet"));
+    tableRow.appendChild(createTextElement("td", ""));
+    tableRow.appendChild(createTextElement("td", "", "budget-currently-spending"));
+    tableRow.appendChild(createTextElement("td", "", "budget-remaining"));
+    return tableRow;
+  }
+
+  // Add all the budget values to the row.
+  let hasBudget = row.budget !== null;
+  tableRow.appendChild(createTextElement("td", row.category));
+  tableRow.appendChild(createTextElement("td", hasBudget ? formatMoney(row.budget) : "No budget"));
+  tableRow.appendChild(createTextElement("td", formatMoney(0), "budget-currently-spending"));
+  tableRow.appendChild(
+    createTextElement("td", hasBudget ? formatMoney(row.budget) : "", "budget-remaining"),
+  );
+  return tableRow;
+}
+
+/*
+ * Fills in one shared cost (one member's share of a category from the activities)
+ * in the current user and member table
+ */
+function addSharedValues(row, everyoneRows) {
+  let budget = memberBudgetForCategory(everyoneRows, row.userid, row.category);
+
+  // current user table
+  if (row.isme) {
+    let myRow = findBudgetRow(budgetTable, row.category);
+    if (!myRow) {
+      myRow = createMyBudgetRow({ category: row.category, budget: null });
+      budgetTable.appendChild(myRow);
+    }
+    fillSpending(myRow, budget, row.share);
+  }
+}
+
+// ---------- Loading Data ----------
 
 function loadBudget() {
   // Needs the members (budgets), activities (costs) and travel plans (prices)
   Promise.all([
-    fetch(`/api/trips/${tripId}/members`).then((response) => response.json()),
-    fetch(`/api/trips/${tripId}/activities`).then((response) => response.json()),
-    fetch(`/api/trips/${tripId}/travel`).then((response) => response.json()),
+    fetch(`/api/trips/${tripId}/budget/me`).then((response) => response.json()),
+    fetch(`/api/trips/${tripId}/budget/shared`).then((response) => response.json()),
+    fetch(`/api/trips/${tripId}/budget/everyone`).then((response) => response.json()),
   ])
-    .then(([members, activities, travelPlans]) => {
-      membersTable.replaceChildren();
-      let totalBudget = 0;
-      members.forEach((member) => {
-        totalBudget += Number(member.budget || 0);
+    .then(([meRows, sharedRows, everyoneRows]) => {
+      // Your budgets
+      clearChildren(budgetTable);
+      meRows.forEach((row) => budgetTable.appendChild(createMyBudgetRow(row)));
 
-        // Fill in "Your budget" with the current user's budget
-        if (member.isme) {
-          document.getElementById("my-budget").value = member.budget ?? "";
-        }
+      // The other trip members' budgets (yours are already in the table above)
+      clearChildren(everyoneBudgetsTable);
+      everyoneRows
+        .filter((row) => !row.isme)
+        .forEach((row) => everyoneBudgetsTable.appendChild(createTripMemberBudgetRow(row)));
 
-        let row = document.createElement("tr");
-        ["username", "budget"].forEach((field) => {
-          let cell = document.createElement("td");
-          if (field === "budget") {
-            cell.textContent = formatMoney(member.budget);
-          } else {
-            cell.textContent = member.isme ? `${member.username} (you)` : member.username;
-          }
-          row.appendChild(cell);
-        });
-        membersTable.appendChild(row);
-      });
+      // The spending amounts from activities (potentially split between members)
+      sharedRows.forEach((row) => addSharedValues(row, everyoneRows));
 
-      let totalSpent = 0;
-      activities.forEach((activity) => (totalSpent += Number(activity.cost)));
-      travelPlans.forEach((plan) => (totalSpent += Number(plan.price || 0)));
+      document.getElementById("no-budgets").hidden = budgetTable.rows.length > 0;
 
-      document.getElementById("total-budget").textContent = formatMoney(totalBudget);
-      document.getElementById("total-spent").textContent = formatMoney(totalSpent);
-      document.getElementById("remaining").textContent = formatMoney(totalBudget - totalSpent);
+      populateBudgetTotals(meRows, sharedRows);
     })
     .catch((error) => console.log(error));
 }
 
-function saveBudget() {
-  const budgetField = document.getElementById("my-budget");
-  const message = document.getElementById("budget-message");
-  message.textContent = "";
+// ---------- Actions ----------
 
-  fetch(`/api/trips/${tripId}/budget`, {
-    method: "PUT",
+// Toggles editing for the selected category.
+function toggleBudgetEditing(row, button) {
+  if (editingBudgetId === row.budgetid) {
+    resetBudgetForm();
+    return;
+  }
+  resetBudgetForm();
+  editingBudgetId = row.budgetid;
+  editingBudgetButton = button;
+  button.textContent = "Stop editing";
+  fillBudgetForm(row);
+
+  document.getElementById("budget-form-title").textContent = `Edit your ${row.category} budget`;
+  document.getElementById("save-budget-button").textContent = "Save changes";
+  document.getElementById("cancel-budget-edit-button").hidden = false;
+  document.getElementById("budget-message").textContent = "";
+}
+
+function saveBudget() {
+  let message = document.getElementById("budget-message");
+  message.textContent = "";
+  let budget = readBudgetForm();
+
+  // Select the request based on if your editing (put) or adding a new budget (post)
+  let url = `/api/trips/${tripId}/budgets`;
+  let method = "POST";
+  if (editingBudgetId) {
+    url = `/api/trips/${tripId}/budgets/${editingBudgetId}`;
+    method = "PUT";
+  }
+
+  fetch(url, {
+    method: method,
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ budget: budgetField.value }),
+    body: JSON.stringify(budget),
   })
     .then((response) => {
       if (response.ok) {
-        message.textContent = "Saved";
+        message.textContent = `Saved your ${budget.category} budget`;
+        // Refresh data with the new/updated budget
+        resetBudgetForm();
         loadBudget();
       } else {
-        response.json().then((body) => (message.textContent = body.error));
+        response
+          .json()
+          .then((body) => (message.textContent = body.error))
+          .catch(() => (message.textContent = "Failed to save budget."));
       }
     })
     .catch((error) => console.log(error));
 }
 
+function removeBudget(row) {
+  if (!confirm(`Remove your ${row.category} budget?`)) return;
+
+  fetch(`/api/trips/${tripId}/budgets?category=${row.category}`, {
+    method: "DELETE",
+  })
+    .then((response) => {
+      if (response.ok) {
+        resetBudgetForm();
+        loadBudget();
+      } else {
+        response
+          .json()
+          .then((body) => console.log("Failed to remove budget category:", body.error));
+      }
+    })
+    .catch((error) => console.log(error));
+}
+
+setupCategoryDropdown("budget-category", "budget-category-new-field");
 document.getElementById("save-budget-button").addEventListener("click", saveBudget);
+document.getElementById("cancel-budget-edit-button").addEventListener("click", resetBudgetForm);
