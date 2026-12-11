@@ -1,4 +1,19 @@
 const tripId = window.location.pathname.split("/").pop();
+const DEFAULT_CATEGORIES = [
+  "Food",
+  "Lodging",
+  "Transportation",
+  "Sightseeing",
+  "Entertainment",
+  "Shopping",
+  "Other",
+];
+const NEW_CATEGORY = "new";
+
+// see if categories match insensitively
+function sameCategory(a, b) {
+  return a.toLowerCase() === b.toLowerCase();
+}
 
 //Helper functions
 function formatDateTime(value) {
@@ -19,21 +34,26 @@ function formatTime(time) {
   return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${suffix}`;
 }
 
-function toDayKey(value) {
+// A date (or date string from the server) -> "2026-12-04", in the user's local time zone
+function dateToYearMonthDay(value) {
   let date = new Date(value);
   let month = String(date.getMonth() + 1).padStart(2, "0");
   let day = String(date.getDate()).padStart(2, "0");
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-// UTC time to Weekday, Month Day
-function formatDayTitle(dayKey) {
-  let [year, month, day] = dayKey.split("-").map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString(undefined, {
-    weekday: "short",
+// "2026-12-04" -> "Dec 4"
+function formatMonthDay(yearMonthDay) {
+  return yearMonthDayToDate(yearMonthDay).toLocaleDateString(undefined, {
     month: "short",
     day: "numeric",
   });
+}
+
+// Reverse dateToYearMonthDay
+function yearMonthDayToDate(yearMonthDay) {
+  let [year, month, day] = yearMonthDay.split("-").map(Number);
+  return new Date(year, month - 1, day);
 }
 
 function clearChildren(element) {
@@ -61,4 +81,54 @@ function createButton(text, onClick, className) {
     button.className = className;
   }
   return button;
+}
+
+/*
+ * Sets up a category dropdown: "None", the default categories, and "+ New category...".
+ * Picking "+ New category..." shows the box to type one in; picking anything else hides it.
+ */
+function setupCategoryDropdown(selectId, newCategoryFieldId) {
+  let select = document.getElementById(selectId);
+  let options = ["None", ...DEFAULT_CATEGORIES, "+ New category..."];
+  let values = ["", ...DEFAULT_CATEGORIES, NEW_CATEGORY];
+  options.forEach((text, index) => {
+    let option = document.createElement("option");
+    option.textContent = text;
+    option.value = values[index];
+    select.appendChild(option);
+  });
+
+  select.addEventListener("change", () => {
+    document.getElementById(newCategoryFieldId).hidden = select.value !== NEW_CATEGORY;
+  });
+}
+
+/*
+ * Selects a category in a dropdown. Adds the defaults, custom ones, and then "New"
+ */
+function selectCategory(selectId, category) {
+  let select = document.getElementById(selectId);
+  let alreadyListed = [...select.options].some((option) => option.value === category);
+  if (!alreadyListed) {
+    let option = document.createElement("option");
+    option.textContent = category;
+    option.value = category;
+    select.insertBefore(option, select.lastElementChild);
+  }
+  select.value = category;
+}
+
+/*
+ * Select either an existing category OR the new category in that text box.
+ */
+function getCategoryValue(selectId, newInputId) {
+  let select = document.getElementById(selectId);
+  if (select.value !== NEW_CATEGORY) {
+    return select.value;
+  }
+  let typed = document.getElementById(newInputId).value.trim();
+  let match = [...select.options].find(
+    (option) => option.value !== NEW_CATEGORY && sameCategory(option.value, typed),
+  );
+  return match ? match.value : typed;
 }

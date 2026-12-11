@@ -80,36 +80,77 @@
 
       <section id="budget" hidden>
         <h2>Budget</h2>
-        <p>Total budget: <strong id="total-budget">$0.00</strong></p>
-        <p>Planned spending (travel + activities): <strong id="total-spent">$0.00</strong></p>
-        <p>Remaining: <strong id="remaining">$0.00</strong></p>
 
+        <!-- Summary cards -->
+        <div class="stat-cards">
+          <div class="stat-card">
+            <div class="stat-label">Your total budget</div>
+            <div class="stat-value" id="total-budget">$0.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Current spending</div>
+            <div class="stat-value" id="total-share">$0.00</div>
+            <div class="stat-note">Your part of each activity you're on</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Remaining</div>
+            <div class="stat-value"><span id="remaining">$0.00</span></div>
+            <div class="stat-note">Your budget minus your current spending</div>
+          </div>
+        </div>
+
+        <h3>Set a budget</h3>
         <div class="form-row">
           <div class="field">
-            <label for="my-budget">Your budget ($)</label>
-            <input id="my-budget" type="number" min="0" step="0.01" />
+            <label for="budget-category">Category</label>
+            <select id="budget-category"></select>
+          </div>
+          <!-- Hidden unless the user want to add a unofficial category -->
+          <div class="field" id="budget-category-new-field" hidden>
+            <label for="budget-category-new">New category</label>
+            <input id="budget-category-new" maxlength="30" />
+          </div>
+          <div class="field">
+            <label for="budget-amount">Budget ($)</label>
+            <input id="budget-amount" type="number" min="0" step="0.01" />
           </div>
           <button id="save-budget-button">Save</button>
         </div>
         <p id="budget-message"></p>
 
+        <h3>Budget breakdown by category</h3>
         <table>
           <thead>
             <tr>
-              <th>Member</th>
-              <th>Budget</th>
+              <th>Category</th>
+              <th>Your budget</th>
+              <th>Current spending</th>
+              <th>Remaining</th>
+              <th></th>
             </tr>
           </thead>
-          <tbody id="members-table"></tbody>
+          <tbody id="budget-table"></tbody>
+        </table>
+        <p id="no-budgets" hidden>No budgets or activities yet.</p>
+
+        <h3>Budgets by trip member</h3>
+        <!-- Show the budgets that everyone has set and how there spent so far-->
+        <table>
+          <thead id="everyone-budgets-head"></thead>
+          <tbody id="everyone-budgets-table"></tbody>
         </table>
       </section>
 
       <section id="itinerary" hidden>
         <h2>Itinerary</h2>
+        <!-- Sunday-to-Saturday weeks-->
         <div id="itinerary-calendar" class="calendar"></div>
+        <!-- Misc activities without dates  -->
+        <div id="unscheduled-activities" class="calendar-unscheduled"></div>
         <p id="no-activities" hidden>No activities yet.</p>
 
-        <h2>Add an activity</h2>
+        <!-- Activities form -->
+        <h2 id="activity-form-title">Add an activity</h2>
         <div class="form-row">
           <div class="field">
             <label for="activity-name">Activity</label>
@@ -117,7 +158,12 @@
           </div>
           <div class="field">
             <label for="activity-category">Category</label>
-            <input id="activity-category" />
+            <select id="activity-category"></select>
+          </div>
+          <!-- Hidden unless the user want to add a unofficial category -->
+          <div class="field" id="activity-category-new-field" hidden>
+            <label for="activity-category-new">New category</label>
+            <input id="activity-category-new" maxlength="30" />
           </div>
           <div class="field">
             <label for="activity-location">Location</label>
@@ -139,8 +185,14 @@
             <label for="activity-cost">Cost ($)</label>
             <input id="activity-cost" type="number" min="0" step="0.01" value="0" />
           </div>
-          <button id="add-activity-button">Add activity</button>
         </div>
+        <!-- Checkbox set to assign trip members to an activity (for budgeting purposes) -->
+        <fieldset>
+          <legend>Who's it for? The cost is split between them.</legend>
+          <div id="activity-members" class="checkbox-row"></div>
+        </fieldset>
+        <button id="add-activity-button">Add activity</button>
+        <button id="cancel-edit-button" hidden>Cancel</button>
         <p id="activity-message"></p>
       </section>
 
@@ -188,6 +240,7 @@
     <script src="/trips/js/notes.js"></script>
     <script src="/trips/js/members.js"></script>
     <script src="/trips/js/itinerary.js"></script>
+    <script src="/trips/js/budget.js"></script>
     <script src="/trips/js/trip.js"></script>
   </body>
 </html>

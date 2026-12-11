@@ -29,7 +29,7 @@ function getTripDays() {
   day.setHours(0, 0, 0, 0);
   lastDay.setHours(0, 0, 0, 0);
   while (day <= lastDay) {
-    days.push(toDayKey(day));
+    days.push(dateToYearMonthDay(day));
     day.setDate(day.getDate() + 1);
   }
   return days;
@@ -37,14 +37,14 @@ function getTripDays() {
 
 // Pads a list of days to the whole weeks (Sun-Sat)
 function getCalendarDays(days) {
-  let day = fromDayKey(days[0]);
-  let lastDay = fromDayKey(days[days.length - 1]);
+  let day = yearMonthDayToDate(days[0]);
+  let lastDay = yearMonthDayToDate(days[days.length - 1]);
   day.setDate(day.getDate() - day.getDay());
   lastDay.setDate(lastDay.getDate() + (6 - lastDay.getDay()));
 
   let calendarDays = [];
   while (day <= lastDay) {
-    calendarDays.push(toDayKey(day));
+    calendarDays.push(dateToYearMonthDay(day));
     day.setDate(day.getDate() + 1);
   }
   return calendarDays;
@@ -74,10 +74,10 @@ function readActivityForm() {
 // When editing a activity, pre-populates all the field (that have values)
 function fillActivityForm(activity) {
   document.getElementById("activity-name").value = activity.activityname;
-  document.getElementById("activity-category").value = activity.category || "";
+  selectCategory("activity-category", activity.category || "");
   document.getElementById("activity-location").value = activity.locationid || "";
   document.getElementById("activity-date").value = activity.activitydate
-    ? toDayKey(activity.activitydate)
+    ? dateToYearMonthDay(activity.activitydate)
     : "";
   document.getElementById("activity-time").value = activity.starttime
     ? activity.starttime.slice(0, 5)
@@ -188,7 +188,7 @@ function loadActivities() {
       // The trip's days, plus any other day that has an activity on it
       let usedDays = getTripDays();
       scheduled.forEach((activity) => {
-        let day = toDayKey(activity.activitydate);
+        let day = dateToYearMonthDay(activity.activitydate);
         if (!usedDays.includes(day)) {
           usedDays.push(day);
         }
@@ -202,10 +202,10 @@ function loadActivities() {
         });
         getCalendarDays(usedDays).forEach((day) => {
           let dayActivities = scheduled.filter(
-            (activity) => toDayKey(activity.activitydate) === day,
+            (activity) => dateToYearMonthDay(activity.activitydate) === day,
           );
           let isTripDay = usedDays.includes(day);
-          calendar.appendChild(createDayElements(formatDayTitle(day), dayActivities, isTripDay));
+          calendar.appendChild(createDayElements(formatMonthDay(day), dayActivities, isTripDay));
         });
       }
 
@@ -344,6 +344,6 @@ function deleteActivity(activity) {
     .catch((error) => console.log(error));
 }
 
-setupCategoryPicker("activity-category", "activity-category-new-field");
+setupCategoryDropdown("activity-category", "activity-category-new-field");
 document.getElementById("add-activity-button").addEventListener("click", saveActivity);
 document.getElementById("cancel-edit-button").addEventListener("click", resetActivityForm);
