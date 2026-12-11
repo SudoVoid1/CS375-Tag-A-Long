@@ -7,6 +7,32 @@ let editingBudgetButton = null;
 
 // ---------- Small helpers ----------
 
+// Fills the budget form with the existing category information
+function fillBudgetForm(row) {
+  document.getElementById("budget-category").value = row.category;
+  document.getElementById("budget-category-new").value = "";
+  document.getElementById("budget-category-new-field").hidden = true;
+  document.getElementById("budget-amount").value = row.budget;
+}
+
+// Resets to "Add Budget" when not editing
+function resetBudgetForm() {
+  editingBudgetId = null;
+  if (editingBudgetButton) {
+    editingBudgetButton.textContent = "Edit";
+    editingBudgetButton = null;
+  }
+
+  document.getElementById("budget-category").selectedIndex = 0;
+  document.getElementById("budget-category-new").value = "";
+  document.getElementById("budget-category-new-field").hidden = true;
+  document.getElementById("budget-amount").value = "";
+
+  document.getElementById("budget-form-title").textContent = "Add a budget";
+  document.getElementById("save-budget-button").textContent = "Add budget";
+  document.getElementById("cancel-budget-edit-button").hidden = true;
+}
+
 // ---------- Building Table Elements ----------
 
 // ---------- Loading Data ----------
