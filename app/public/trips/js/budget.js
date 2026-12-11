@@ -1,6 +1,5 @@
 // ---------- Initial State/ Default Configs ----------
 const budgetTable = document.getElementById("budget-table");
-const everyoneBudgetsHead = document.getElementById("everyone-budgets-head");
 const everyoneBudgetsTable = document.getElementById("everyone-budgets-table");
 
 // The budget being edited (null when adding a new one), and its Edit button
@@ -25,6 +24,40 @@ function fillBudgetForm(row) {
   document.getElementById("budget-amount").value = row.budget;
 }
 
+// A member's budget for a category from /budget/everyone (or null if they don't have one)
+function memberBudgetForCategory(everyoneRows, userid, category) {
+  let row = everyoneRows.find(
+    (row) => row.userid === userid && row.category && sameCategory(row.category, category),
+  );
+  return row ? row.budget : null;
+}
+
+// Based on the infomation from activities fill in the amount your spending and the remaining budget after
+function fillSpending(tableRow, budget, share) {
+  tableRow.querySelector(".budget-currently-spending").textContent = formatMoney(share);
+  let remainingCell = tableRow.querySelector(".budget-remaining");
+  if (budget === null) {
+    return;
+  }
+  let remaining = Number(budget) - Number(share);
+  if (remaining >= 0) {
+    remainingCell.textContent = formatMoney(remaining);
+    remainingCell.className = "budget-remaining";
+  } else {
+    remainingCell.textContent = `${formatMoney(-remaining)} over`;
+    remainingCell.className = "budget-remaining over-budget";
+  }
+}
+
+// Finds the row in a table for a given category (and member if searching everyone table).
+function findBudgetRow(table, category, userid) {
+  return [...table.rows].find(
+    (tableRow) =>
+      sameCategory(tableRow.dataset.category, category) &&
+      (userid === undefined || tableRow.dataset.userid === userid),
+  );
+}
+
 // Resets to "Add Budget" when not editing
 function resetBudgetForm() {
   editingBudgetId = null;
@@ -43,16 +76,42 @@ function resetBudgetForm() {
   document.getElementById("cancel-budget-edit-button").hidden = true;
 }
 
+function populateBudgetTotals(meRows, sharedRows) {
+  let totalBudget = 0;
+  meRows.forEach((row) => (totalBudget += Number(row.budget)));
+  let totalShare = 0;
+  sharedRows.forEach((row) => {
+    if (row.isme) totalShare += Number(row.share);
+  });
+  document.getElementById("total-budget").textContent = formatMoney(totalBudget);
+  document.getElementById("total-share").textContent = formatMoney(totalShare);
+  let remainingCard = document.getElementById("remaining");
+  let remaining = totalBudget - totalShare;
+  remainingCard.textContent =
+    remaining >= 0 ? formatMoney(remaining) : `${formatMoney(-remaining)} over`;
+  remainingCard.className = remaining >= 0 ? "" : "over-budget";
+}
+
 // ---------- Building Table Elements ----------
 
 function createMyBudgetRow(row) {
   let tableRow = document.createElement("tr");
+  tableRow.dataset.category = row.category;
 
-  // Add all the budget values
+  // Add all the budget values to the row
+  let hasBudget = row.budget !== null;
   tableRow.appendChild(createTextElement("td", row.category));
-  tableRow.appendChild(createTextElement("td", formatMoney(row.budget)));
-  tableRow.appendChild(createTextElement("td", ""));
-  tableRow.appendChild(createTextElement("td", ""));
+  tableRow.appendChild(createTextElement("td", hasBudget ? formatMoney(row.budget) : "No budget"));
+  tableRow.appendChild(createTextElement("td", formatMoney(0), "budget-currently-spending"));
+  tableRow.appendChild(
+    createTextElement("td", hasBudget ? formatMoney(row.budget) : "", "budget-remaining"),
+  );
+
+  if (!hasBudget) {
+    tableRow.appendChild(createTextElement("td", ""));
+    tableRow.appendChild(createTextElement("td", ""));
+    return tableRow;
+  }
 
   // Add edit toggle
   let editButtonCell = createTextElement("td", "");
@@ -64,11 +123,60 @@ function createMyBudgetRow(row) {
     editingBudgetButton = editButton;
   }
   editButtonCell.appendChild(editButton);
+  tableRow.appendChild(editButtonCell);
 
   let removeButtonCell = createTextElement("td", "");
   removeButtonCell.appendChild(createButton("Remove", () => removeBudget(row)));
   tableRow.appendChild(removeButtonCell);
   return tableRow;
+}
+
+function createTripMemberBudgetRow(row) {
+  let tableRow = document.createElement("tr");
+  tableRow.dataset.userid = row.userid;
+  tableRow.dataset.category = row.category || "";
+
+  let name = row.isme ? `${row.username} (you)` : row.username;
+  tableRow.appendChild(createTextElement("td", name));
+
+  if (!row.category) {
+    tableRow.appendChild(createTextElement("td", "No budgets yet"));
+    tableRow.appendChild(createTextElement("td", ""));
+    tableRow.appendChild(createTextElement("td", "", "budget-currently-spending"));
+    tableRow.appendChild(createTextElement("td", "", "budget-remaining"));
+    return tableRow;
+  }
+
+  // Add all the budget values to the row.
+  let hasBudget = row.budget !== null;
+  tableRow.appendChild(createTextElement("td", row.category));
+  tableRow.appendChild(createTextElement("td", hasBudget ? formatMoney(row.budget) : "No budget"));
+  tableRow.appendChild(createTextElement("td", formatMoney(0), "budget-currently-spending"));
+  tableRow.appendChild(
+    createTextElement("td", hasBudget ? formatMoney(row.budget) : "", "budget-remaining"),
+  );
+  return tableRow;
+}
+
+/*
+ * Fills in one shared cost (one member's share of a category, from /budget/shared)
+ * in your table (if it's yours) and in the trip member table.
+ * If the member has no budget for that category, a "No budget" row is added for it.
+ * everyoneRows (from /budget/everyone) is used to look up each member's budget,
+ * including your own.
+ */
+function addSharedValues(row, everyoneRows) {
+  let budget = memberBudgetForCategory(everyoneRows, row.userid, row.category);
+
+  // current user table
+  if (row.isme) {
+    let myRow = findBudgetRow(budgetTable, row.category);
+    if (!myRow) {
+      myRow = createMyBudgetRow({ category: row.category, budget: null });
+      budgetTable.appendChild(myRow);
+    }
+    fillSpending(myRow, budget, row.share);
+  }
 }
 
 // ---------- Loading Data ----------
@@ -84,12 +192,19 @@ function loadBudget() {
       // Your budgets
       clearChildren(budgetTable);
       meRows.forEach((row) => budgetTable.appendChild(createMyBudgetRow(row)));
-      document.getElementById("no-budgets").hidden = meRows.length > 0;
 
-      // Your total budget card
-      let totalBudget = 0;
-      meRows.forEach((row) => (totalBudget += Number(row.budget)));
-      document.getElementById("total-budget").textContent = formatMoney(totalBudget);
+      // All the trip members budgets
+      clearChildren(everyoneBudgetsTable);
+      everyoneRows.forEach((row) =>
+        everyoneBudgetsTable.appendChild(createTripMemberBudgetRow(row)),
+      );
+
+      // The spending amounts from activities (potentially split between members)
+      sharedRows.forEach((row) => addSharedValues(row, everyoneRows));
+
+      document.getElementById("no-budgets").hidden = budgetTable.rows.length > 0;
+
+      populateBudgetTotals(meRows, sharedRows);
     })
     .catch((error) => console.log(error));
 }
