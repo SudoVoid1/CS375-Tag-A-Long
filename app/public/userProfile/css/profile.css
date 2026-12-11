@@ -1,0 +1,55 @@
+/* water.css sets display on inputs and tables, which beats the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
+/* Styles only the profile page uses. Colors come from water.css variables
+   so the page follows the site's light/dark theme. */
+
+/* Avatar + name at the top */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border, #ccc);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+.profile-card h2 {
+  margin: 0;
+}
+.profile-card p {
+  margin: 0.25rem 0 0;
+}
+
+/* Round profile picture */
+.profile-avatar {
+  flex-shrink: 0;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border, #ccc);
+}
+
+/* Label / value rows */
+.profile-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 1rem;
+}
+.profile-details dt {
+  color: var(--text-muted);
+}
+.profile-details dd {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .profile-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}

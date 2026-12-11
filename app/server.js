@@ -226,7 +226,7 @@ app.use("/api/trips/:tripId", checkTripId, requireMember);
 // API: User name for the logged in user
 app.get("/api/userInfo", (req, res) => {
   pool
-    .query(`SELECT userId, username FROM users WHERE userId = $1`, [req.userId])
+    .query(`SELECT userId, username, email FROM users WHERE userId = $1`, [req.userId])
     .then((result) => res.json(getOneRow(result)))
     .catch((error) => {
       console.log("The following error occured:", error);
